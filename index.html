@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Portfolio</title>
+  <title>Website</title>
   <style>
     body {
       margin: 0;
@@ -58,7 +58,7 @@
 
     .links {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
 
@@ -98,49 +98,61 @@
 </head>
 <body>
   <header>
-    <h1>My Portfolio</h1>
+    <h1>Welcome to somwhat Internet Internet</h1>
     <nav>
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
-      <a href="work.html">Work</a>
+      <a href="work.html">Projects</a>
+      <a href="game.html">Fun Zone</a>
       <a href="contact.html">Contact</a>
     </nav>
   </header>
 
   <main>
     <section>
-      <h2>Hello!</h2>
+      <h2>Hello and welcome!</h2>
       <p>
-        This is my portfolio website. I am still learning how to make websites. 
-        I made this to show some of my work and what I am practicing.
+        This is my own little website. I put a bit of everything here: stuff about me,
+        things I have made, random things I like, and even a small game to play.
       </p>
       <p>
-        Although it look like this but it sure does contain a lot of information about me.
+        I am still learning how to make websites, so this place will keep changing as I learn more.
       </p>
-      <img src = "https://avatars.githubusercontent.com/u/193247633?s=64&v=4" alt = "Image" style="display: block; margin: 0 auto;">
+      <img src="https://avatars.githubusercontent.com/u/193247633?s=64&v=4" alt="My profile picture" class="profile-image">
     </section>
 
     <section>
-      <h2>Contents</h2>
+      <h2>What's Here</h2>
       <div class="links">
         <div class="box">
           <h3>About Me</h3>
-          <p>A short page about who I am and what I am learning.</p>
+          <p>Who I am, what I like, and what I am learning.</p>
           <a href="about.html">Go to About</a>
         </div>
 
         <div class="box">
-          <h3>My Work</h3>
-          <p>Some project ideas and things I have worked on.</p>
-          <a href="work.html">Go to Work</a>
+          <h3>Projects</h3>
+          <p>Things I have made and ideas I want to try.</p>
+          <a href="work.html">Go to Projects</a>
+        </div>
+
+        <div class="box">
+          <h3>Fun Zone</h3>
+          <p>Bored? Help a hungry cat catch some burgers.</p>
+          <a href="game.html">Play a game</a>
         </div>
 
         <div class="box">
           <h3>Contact</h3>
-          <p>Ways to contact me or see my links.</p>
+          <p>Say hi or find me on other sites.</p>
           <a href="contact.html">Go to Contact</a>
         </div>
       </div>
+    </section>
+
+    <section>
+      <h2>Random Fact of the Visit</h2>
+      <p id="random-fact">Loading a fact...</p>
     </section>
   </main>
 
@@ -157,6 +169,18 @@
 
     const randomIndex = Math.floor(Math.random() * footerOptions.length);
     document.getElementById("footer-text").textContent = footerOptions[randomIndex];
+
+    const facts = [
+      "Cats spend about 70% of their lives sleeping.",
+      "The first website ever made is still online at info.cern.ch.",
+      "Honey never goes bad. People have found edible honey in ancient tombs.",
+      "Octopuses have three hearts.",
+      "A group of cats is called a clowder.",
+      "Bananas are berries, but strawberries are not."
+    ];
+
+    const factIndex = Math.floor(Math.random() * facts.length);
+    document.getElementById("random-fact").textContent = facts[factIndex];
   </script>
 </body>
 </html>
