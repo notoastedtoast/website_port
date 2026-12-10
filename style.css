@@ -259,6 +259,9 @@ footer {
   to { opacity: 0; transform: translateY(24px) scale(0.3) rotate(120deg); }
 }
 
+.team { grid-template-columns: repeat(3, 1fr); text-align: center; }
+.team h3 { margin: 6px 0 0; }
+
 @media (max-width: 650px) {
   .grid { grid-template-columns: 1fr; }
   section { padding: 20px; }
