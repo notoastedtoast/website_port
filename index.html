@@ -94,20 +94,44 @@
       "A group of cats is called a clowder.",
       "Bananas are berries, but strawberries are not."
     ];
-    const factText = document.getElementById("random-fact");
-    let factIndex = -1;
+    // What we say after every fact has been shown (7 clicks to reach the end)
+    const outOfFacts = [
+      "😮 We are out of facts!",
+      "😶 There is nothing more.",
+      "....",
+      "🙈 Seriously, that was the last one.",
+      "😐 You can stop clicking now.",
+      "😩 Okay fine... still nothing.",
+      "🫡 That's all we've got."
+    ];
 
-    function showFact() {
-      // pick a different fact from the one already shown
-      let next;
-      do {
-        next = Math.floor(Math.random() * facts.length);
-      } while (next === factIndex);
-      factIndex = next;
-      factText.textContent = "💡 " + facts[factIndex];
+    const factText = document.getElementById("random-fact");
+    const factButton = document.getElementById("new-fact");
+
+    // Shuffle the facts so each one shows up once, in a random order
+    const order = facts.slice();
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
     }
 
-    document.getElementById("new-fact").addEventListener("click", showFact);
+    let step = 0;
+
+    function showFact() {
+      if (step < order.length) {
+        factText.textContent = "💡 " + order[step];
+      } else {
+        const endStep = step - order.length;
+        factText.textContent = outOfFacts[endStep];
+        if (endStep === outOfFacts.length - 1) {
+          factButton.disabled = true;
+          factButton.textContent = "No more facts 😴";
+        }
+      }
+      step++;
+    }
+
+    factButton.addEventListener("click", showFact);
     showFact();
   </script>
 </body>

@@ -203,6 +203,13 @@ a { color: var(--purple); font-weight: 700; }
   box-shadow: 0 10px 24px rgba(255, 79, 163, 0.5);
 }
 
+.btn:disabled {
+  cursor: default;
+  opacity: 0.5;
+  transform: none;
+  box-shadow: none;
+}
+
 .profile-image {
   display: block;
   width: 96px;
