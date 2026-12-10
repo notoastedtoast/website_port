@@ -124,7 +124,7 @@
       <ul>
         <li>Computer: move with the <b>arrow keys</b> or <b>A / D</b>, or move your mouse</li>
         <li>Phone: drag your finger across the game</li>
-        <li>You have 3 lives ❤️. Missing a burger or catching broccoli loses one.</li>
+        <li>You have 3 lives ❤️. Catching broccoli loses one. Missing a burger is okay!</li>
       </ul>
 
       <div class="scoreboard">
@@ -240,7 +240,6 @@
           }
           foods.splice(i, 1);
         } else if (food.y > canvas.height + 20) {
-          if (food.type === "burger") lives--; // missed a burger!
           foods.splice(i, 1);
         }
       }
