@@ -3,102 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Website</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: "Comic Sans MS", cursive, sans-serif;
-      color: #222;
-      background: #eef6ff;
-    }
-
-    header {
-      padding: 18px;
-      background: #2d6cdf;
-      color: white;
-      text-align: center;
-    }
-
-    nav {
-      margin-top: 12px;
-    }
-
-    nav a {
-      margin: 0 8px;
-      color: white;
-      font-weight: bold;
-      text-decoration: none;
-    }
-
-    nav a:hover {
-      text-decoration: underline;
-    }
-
-    main {
-      max-width: 850px;
-      margin: 25px auto;
-      padding: 0 16px;
-    }
-
-    section {
-      margin-bottom: 20px;
-      padding: 18px;
-      border: 1px solid #b8c7dd;
-      background: white;
-    }
-
-    h1,
-    h2 {
-      margin-top: 0;
-    }
-
-    p {
-      line-height: 1.5;
-    }
-
-    .links {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .box {
-      padding: 14px;
-      border: 1px solid #b8c7dd;
-      background: #f7fbff;
-    }
-
-    .box a {
-      color: #2d6cdf;
-      font-weight: bold;
-    }
-
-    .profile-image {
-      display: block;
-      margin: 0 auto;
-    }
-
-    footer {
-      padding: 18px;
-      color: #555;
-      text-align: center;
-    }
-
-    @media (max-width: 650px) {
-      .links {
-        grid-template-columns: 1fr;
-      }
-
-      nav a {
-        display: inline-block;
-        margin: 5px 8px;
-      }
-    }
-  </style>
+  <title>Burger Cat Corner</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>Welcome to somwhat Internet Internet</h1>
+    <h1>🐱 Burger Cat Corner 🍔</h1>
+    <p class="tagline">Our little corner of the internet</p>
     <nav>
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
@@ -112,63 +23,68 @@
     <section>
       <h2>Hello and welcome!</h2>
       <p>
-        This is my own little website. I put a bit of everything here: stuff about me,
-        things I have made, random things I like, and even a small game to play.
+        This is our own little website. We put a bit of everything here: stuff about us,
+        things we have made, random things we like, and even a small game to play.
       </p>
       <p>
-        I am still learning how to make websites, so this place will keep changing as I learn more.
+        We are still learning how to make websites, so this place will keep changing as we learn more.
       </p>
-      <img src="https://avatars.githubusercontent.com/u/193247633?s=64&v=4" alt="My profile picture" class="profile-image">
+      <img src="images/avatar.jpg" alt="Our profile picture" class="profile-image">
     </section>
 
     <section>
       <h2>What's Here</h2>
-      <div class="links">
-        <div class="box">
-          <h3>About Me</h3>
-          <p>Who I am, what I like, and what I am learning.</p>
-          <a href="about.html">Go to About</a>
+      <div class="grid">
+        <div class="card">
+          <span class="emoji">🙋</span>
+          <h3>About Us</h3>
+          <p>Who we are, what we like, and what we are learning.</p>
+          <a class="btn" href="about.html">Go to About</a>
         </div>
 
-        <div class="box">
+        <div class="card">
+          <span class="emoji">🛠️</span>
           <h3>Projects</h3>
-          <p>Things I have made and ideas I want to try.</p>
-          <a href="work.html">Go to Projects</a>
+          <p>Things we have made and ideas we want to try.</p>
+          <a class="btn" href="work.html">Go to Projects</a>
         </div>
 
-        <div class="box">
+        <div class="card">
+          <span class="emoji">🎮</span>
           <h3>Fun Zone</h3>
           <p>Bored? Help a hungry cat catch some burgers.</p>
-          <a href="game.html">Play a game</a>
+          <a class="btn" href="game.html">Play a game</a>
         </div>
 
-        <div class="box">
+        <div class="card">
+          <span class="emoji">💌</span>
           <h3>Contact</h3>
-          <p>Say hi or find me on other sites.</p>
-          <a href="contact.html">Go to Contact</a>
+          <p>Say hi or find us on GitHub.</p>
+          <a class="btn" href="contact.html">Go to Contact</a>
         </div>
       </div>
     </section>
 
     <section>
       <h2>Random Fact of the Visit</h2>
-      <p id="random-fact">Loading a fact...</p>
+      <p class="fact" id="random-fact">💡 Octopuses have three hearts.</p>
+      <button class="btn" id="new-fact">Another fact!</button>
     </section>
   </main>
 
   <footer>
-    <p id="footer-text">Placeholder</p>
+    <p id="footer-text">Made with 💖 by the Burger Cat Corner team</p>
   </footer>
 
+  <script src="script.js"></script>
   <script>
     const footerOptions = [
-    "Made by me!",
-    "Chesburger",
-    "Cat obsessor."
+      "Made with 💖 by the Burger Cat Corner team",
+      "Powered by cheeseburgers 🍔",
+      "Certified cat obsessors 🐱"
     ];
-
-    const randomIndex = Math.floor(Math.random() * footerOptions.length);
-    document.getElementById("footer-text").textContent = footerOptions[randomIndex];
+    const footerIndex = Math.floor(Math.random() * footerOptions.length);
+    document.getElementById("footer-text").textContent = footerOptions[footerIndex];
 
     const facts = [
       "Cats spend about 70% of their lives sleeping.",
@@ -178,9 +94,21 @@
       "A group of cats is called a clowder.",
       "Bananas are berries, but strawberries are not."
     ];
+    const factText = document.getElementById("random-fact");
+    let factIndex = -1;
 
-    const factIndex = Math.floor(Math.random() * facts.length);
-    document.getElementById("random-fact").textContent = facts[factIndex];
+    function showFact() {
+      // pick a different fact from the one already shown
+      let next;
+      do {
+        next = Math.floor(Math.random() * facts.length);
+      } while (next === factIndex);
+      factIndex = next;
+      factText.textContent = "💡 " + facts[factIndex];
+    }
+
+    document.getElementById("new-fact").addEventListener("click", showFact);
+    showFact();
   </script>
 </body>
 </html>

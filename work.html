@@ -3,74 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projects</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: "Comic Sans MS", cursive, sans-serif;
-      color: #222;
-      background: #eef6ff;
-    }
-
-    header {
-      padding: 18px;
-      background: #2d6cdf;
-      color: white;
-      text-align: center;
-    }
-
-    nav {
-      margin-top: 12px;
-    }
-
-    nav a {
-      margin: 0 8px;
-      color: white;
-      font-weight: bold;
-      text-decoration: none;
-    }
-
-    nav a:hover {
-      text-decoration: underline;
-    }
-
-    main {
-      max-width: 850px;
-      margin: 25px auto;
-      padding: 0 16px;
-    }
-
-    section {
-      margin-bottom: 20px;
-      padding: 18px;
-      border: 1px solid #b8c7dd;
-      background: white;
-    }
-
-    h1,
-    h2 {
-      margin-top: 0;
-    }
-
-    p {
-      line-height: 1.5;
-    }
-
-    .project {
-      margin-bottom: 14px;
-      padding: 14px;
-      border: 1px solid #cbd6e6;
-      background: #f7fbff;
-    }
-
-    .project h3 {
-      margin-top: 0;
-    }
-  </style>
+  <title>Projects | Burger Cat Corner</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
     <h1>Projects</h1>
+    <p class="tagline">Stuff we built while learning</p>
     <nav>
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
@@ -82,28 +21,34 @@
 
   <main>
     <section>
-      <h2>Things I Have Made</h2>
+      <h2>Things We Have Made</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="emoji">🌐</span>
+          <h3>This Website</h3>
+          <p>
+            The website you are looking at now. We made it using HTML, CSS and a little bit of JavaScript.
+          </p>
+        </div>
 
-      <div class="project">
-        <h3>This Website</h3>
-        <p>
-          The website you are looking at now. I made it using HTML, CSS and a little bit of JavaScript.
-        </p>
-      </div>
+        <div class="card">
+          <span class="emoji">🐱</span>
+          <h3>Burger Cat (Game)</h3>
+          <p>
+            Our first small JavaScript game. A hungry cat catches falling burgers and dodges broccoli.
+          </p>
+          <a class="btn" href="game.html">Play it!</a>
+        </div>
 
-      <div class="project">
-        <h3>Burger Cat (Game)</h3>
-        <p>
-          My first small JavaScript game. A hungry cat catches falling burgers and dodges broccoli.
-          <a href="game.html">Play it in the Fun Zone!</a>
-        </p>
-      </div>
-
-      <div class="project">
-        <h3>School Project</h3>
-        <p>
-          I can add one of my school projects here later and write what it was about.
-        </p>
+        <div class="card">
+          <span class="emoji">💡</span>
+          <h3>Random Fact Machine</h3>
+          <p>
+            The fact box on the home page. It picks a random fact each time you visit,
+            and gives you a new one when you press the button.
+          </p>
+          <a class="btn" href="index.html">Try it</a>
+        </div>
       </div>
     </section>
 
@@ -116,5 +61,7 @@
       </ul>
     </section>
   </main>
+
+  <script src="script.js"></script>
 </body>
 </html>

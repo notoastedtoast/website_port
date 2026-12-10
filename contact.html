@@ -3,68 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: "Comic Sans MS", cursive, sans-serif;
-      color: #222;
-      background: #eef6ff;
-    }
-
-    header {
-      padding: 18px;
-      background: #2d6cdf;
-      color: white;
-      text-align: center;
-    }
-
-    nav {
-      margin-top: 12px;
-    }
-
-    nav a {
-      margin: 0 8px;
-      color: white;
-      font-weight: bold;
-      text-decoration: none;
-    }
-
-    nav a:hover {
-      text-decoration: underline;
-    }
-
-    main {
-      max-width: 850px;
-      margin: 25px auto;
-      padding: 0 16px;
-    }
-
-    section {
-      margin-bottom: 20px;
-      padding: 18px;
-      border: 1px solid #b8c7dd;
-      background: white;
-    }
-
-    h1,
-    h2 {
-      margin-top: 0;
-    }
-
-    p,
-    li {
-      line-height: 1.5;
-    }
-
-    a {
-      color: #2d6cdf;
-    }
-  </style>
+  <title>Contact | Burger Cat Corner</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
     <h1>Contact</h1>
+    <p class="tagline">Come say hi!</p>
     <nav>
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
@@ -78,16 +23,20 @@
     <section>
       <h2>Say Hi!</h2>
       <p>
-        Want to say hello, share a cool idea, or tell me your Burger Cat high score?
-        You can find me here. (These are placeholder links for now.)
+        Want to say hello, share a cool idea, or tell us your Burger Cat high score?
+        You can find us on GitHub.
       </p>
-
-      <ul>
-        <li>Email: <a href="mailto:your.email@example.com">your.email@example.com</a></li>
-        <li>GitHub: <a href="https://github.com/">github.com/yourname</a></li>
-        <li>LinkedIn: <a href="https://www.linkedin.com/">linkedin.com/in/yourname</a></li>
-      </ul>
+      <div class="grid">
+        <div class="card">
+          <span class="emoji">🐙</span>
+          <h3>GitHub</h3>
+          <p>See our code and what we are working on.</p>
+          <a class="btn" href="https://github.com/notoastedtoast" target="_blank" rel="noopener">github.com/notoastedtoast</a>
+        </div>
+      </div>
     </section>
   </main>
+
+  <script src="script.js"></script>
 </body>
 </html>

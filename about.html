@@ -3,64 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Me</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: "Comic Sans MS", cursive, sans-serif;
-      color: #222;
-      background: #eef6ff;
-    }
-
-    header {
-      padding: 18px;
-      background: #2d6cdf;
-      color: white;
-      text-align: center;
-    }
-
-    nav {
-      margin-top: 12px;
-    }
-
-    nav a {
-      margin: 0 8px;
-      color: white;
-      font-weight: bold;
-      text-decoration: none;
-    }
-
-    nav a:hover {
-      text-decoration: underline;
-    }
-
-    main {
-      max-width: 850px;
-      margin: 25px auto;
-      padding: 0 16px;
-    }
-
-    section {
-      margin-bottom: 20px;
-      padding: 18px;
-      border: 1px solid #b8c7dd;
-      background: white;
-    }
-
-    h1,
-    h2 {
-      margin-top: 0;
-    }
-
-    p,
-    li {
-      line-height: 1.5;
-    }
-  </style>
+  <title>About Us | Burger Cat Corner</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>About Me</h1>
+    <h1>About Us</h1>
+    <p class="tagline">The people behind Burger Cat Corner</p>
     <nav>
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
@@ -72,41 +21,43 @@
 
   <main>
     <section>
-      <h2>Who I Am</h2>
+      <h2>Who We Are</h2>
       <p>
-        My name is Your Name. I am a student and I am learning about web development.
-        I like making simple websites and trying to make them look better each time.
+        We are <b>Burger Cat Corner</b>, a group of three students learning about web development.
+        We like making simple websites and trying to make them look better each time.
       </p>
     </section>
 
     <section>
-      <h2>What I Am Learning</h2>
+      <h2>What We Are Learning</h2>
       <ul>
         <li>HTML for making the page structure</li>
         <li>CSS for colors, spacing, and layout</li>
         <li>How to make pages work on phones and computers</li>
-        <li>Basic JavaScript (I used it to make a game!)</li>
+        <li>Basic JavaScript (we used it to make a game!)</li>
       </ul>
     </section>
 
     <section>
-      <h2>Things I Like</h2>
-      <ul>
-        <li>Cats (a lot)</li>
-        <li>Cheeseburgers</li>
-        <li>Games</li>
-        <li>Making things on the computer</li>
-      </ul>
+      <h2>Things We Like</h2>
+      <div class="chips">
+        <span class="chip">🐱 Cats (a lot)</span>
+        <span class="chip">🍔 Cheeseburgers</span>
+        <span class="chip">🎮 Games</span>
+        <span class="chip">💻 Making things on the computer</span>
+      </div>
     </section>
 
     <section>
       <h2>Goals</h2>
       <p>
-        I want to keep adding more things to this website: better projects, more games,
-        and anything else I find fun. I also want to learn how to make websites that are
+        We want to keep adding more things to this website: better projects, more games,
+        and anything else we find fun. We also want to learn how to make websites that are
         useful and easy to understand.
       </p>
     </section>
   </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
