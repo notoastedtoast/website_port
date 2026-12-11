@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<!-- archives.html — the ARCHIVES page: a photo gallery and a set of videos.
+     The gallery is built by JavaScript from a list of photos (see the script
+     at the bottom), so adding a photo only needs one new line of code. -->
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kho lưu trữ | Burger Cat Corner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== Header and menu (same on every page) ===== -->
+  <header>
+    <h1>🖼️ Kho lưu trữ về mèo</h1>
+    <p class="tagline">Ảnh và video về mèo từ khắp nơi trên thế giới</p>
+    <nav>
+      <a href="index.html">Trang chủ</a>
+      <a href="info.html">Thông tin</a>
+      <a href="archives.html">Kho lưu trữ</a>
+      <a href="game.html">Trò chơi</a>
+      <a href="about.html">Về chúng tôi</a>
+    </nav>
+  </header>
+
+  <main class="wide">
+    <!-- ===== Photo gallery =====
+         The two empty <div>s are filled in by JavaScript:
+         #filters gets the filter buttons and #gallery gets the photos. -->
+    <section>
+      <h2>📷 Thư viện ảnh</h2>
+      <p>Bấm vào một ảnh để xem to hơn. Dùng các nút để lọc ảnh.</p>
+      <div class="filters" id="filters"></div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <!-- ===== Videos =====
+         <video> plays a video file in the page.
+         controls         = show play/pause, volume and full-screen buttons
+         preload="metadata" = only download the length and first frame at first,
+                            not the whole video, so the page loads quickly -->
+    <section>
+      <h2>🎬 Video</h2>
+      <p>Xem những chú mèo "làm mèo". Một số video cho thấy các hành vi trong phần <a href="info.html#talk">ngôn ngữ cơ thể</a> của cẩm nang.</p>
+      <!-- "info.html#talk" opens info.html and jumps to the element with id="talk" -->
+      <div class="videos">
+        <figure>
+          <video controls preload="metadata" src="videos/body-language.webm"></video>
+          <figcaption><b>Ngôn ngữ cơ thể của mèo</b>: hãy để ý đuôi và tai. Shannon McGee, CC BY-SA 2.0</figcaption>
+        </figure>
+        <figure>
+          <video controls preload="metadata" src="videos/jumping-backwards.webm"></video>
+          <figcaption><b>Mèo nhảy lùi</b>: cú nhảy vì giật mình. Mary Qin, CC BY 3.0</figcaption>
+        </figure>
+        <figure>
+          <video controls preload="metadata" src="videos/cat-plays.webm"></video>
+          <figcaption><b>Mèo chơi đùa</b>: tập săn mồi. Riverarvi, CC BY-SA 4.0</figcaption>
+        </figure>
+        <figure>
+          <video controls preload="metadata" src="videos/spied-on.webm"></video>
+          <figcaption><b>Mèo phát hiện mình bị theo dõi</b>. Phạm vi công cộng (CC0)</figcaption>
+        </figure>
+      </div>
+      <p class="small muted">Video ở định dạng WebM. Nếu video không phát được, hãy thử Chrome, Edge hoặc Firefox.</p>
+    </section>
+
+    <!-- ===== Credits =====
+         The photos are free to use, but their licences (CC BY / CC BY-SA)
+         say we MUST name the photographer. The list is filled in by JavaScript. -->
+    <section>
+      <h2>📜 Nguồn ảnh</h2>
+      <p class="small">
+        Tất cả ảnh và video đều lấy từ <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>
+        và được sử dụng theo giấy phép miễn phí của chúng. Cảm ơn các nhiếp ảnh gia!
+      </p>
+      <!-- target="_blank" opens the link in a new tab; rel="noopener" is a safety setting for new-tab links -->
+      <ul class="credits" id="credits"></ul>
+    </section>
+
+    <!-- ===== Copyright & licences: explains WHY we credit the photos.
+         This links the site to the legal / ethical side of IT. ===== -->
+    <section>
+      <h2>⚖️ Bản quyền và giấy phép</h2>
+      <p>
+        Mọi bức ảnh và video đều có <b>bản quyền</b> thuộc về người tạo ra nó, kể cả khi bạn tìm thấy
+        trên mạng. Không được tự ý lấy ảnh của người khác để dùng. Vì vậy chúng tôi chỉ dùng ảnh có
+        <b>giấy phép Creative Commons</b>: tác giả cho phép mọi người dùng miễn phí, nhưng phải tuân theo một số điều kiện.
+      </p>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>CC BY</h3>
+          <span class="tag ok">Ghi tên tác giả</span>
+          <p>Được dùng, chỉnh sửa, kể cả để kiếm tiền, miễn là <b>ghi tên tác giả</b> và giấy phép.</p>
+        </div>
+        <div class="card">
+          <h3>CC BY-SA</h3>
+          <span class="tag meh">Ghi tên + chia sẻ tương tự</span>
+          <p>Giống CC BY, nhưng nếu bạn chỉnh sửa ảnh thì phải chia sẻ bản mới với <b>cùng giấy phép</b>.</p>
+        </div>
+        <div class="card">
+          <h3>CC0</h3>
+          <span class="tag ok">Phạm vi công cộng</span>
+          <p>Tác giả từ bỏ mọi quyền. Dùng tự do, không cần ghi tên (nhưng ghi tên vẫn là lịch sự).</p>
+        </div>
+      </div>
+      <p class="small muted">
+        Đó là lý do mỗi ảnh trên trang này đều có tên tác giả, giấy phép và đường link đến nguồn gốc.
+      </p>
+    </section>
+  </main>
+
+  <!-- ===== Lightbox: the big photo viewer =====
+       It is hidden by CSS until JavaScript adds the class "open".
+       role="dialog" and aria-... tell screen readers (for blind users) that this is a pop-up window. -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh">
+    <img id="lb-img" src="" alt="">  <!-- src is filled in when a photo is opened -->
+    <p id="lb-cap"></p>
+    <div class="row">
+      <button class="btn" id="lb-prev">← Trước</button>
+      <button class="btn" id="lb-close">Đóng ✕</button>
+      <button class="btn" id="lb-next">Tiếp →</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>Làm với 💖 bởi nhóm Burger Cat Corner</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    /* ---------- The photo data ----------
+       Each photo is a small array (list) of 6 pieces of information:
+       [file, caption, tag, photographer, licence, Wikimedia file name]
+       To add a photo: put it in images/archive/ and add a line here. */
+    const photos = [
+      ["hanoi-temple.jpg", "Ngủ trong đền Ngọc Sơn, Hà Nội", "Ngủ ngon", "Jakub Hałun", "CC BY 4.0", "Cat_sleeping_in_the_Ngọc_Sơn_Temple_in_Hanoi,_20240204_1309_5747.jpg"],
+      ["kitten.jpg", "Chú mèo mướp trẻ tinh nghịch", "Mèo con", "David Corby (edit: Arad)", "CC BY 2.5", "Kittyply_edit1.jpg"],
+      ["golden-kitten.jpg", "Mèo con lông vàng vằn trắng", "Mèo con", "Marie-Lan Nguyen", "CC BY 2.5", "Golden_tabby_and_white_kitten_n01.jpg"],
+      ["face.jpg", "Cận cảnh một chú mèo châu Âu", "Chân dung", "Dario Crespi", "CC BY-SA 4.0", "Muso_di_gatto_europeo.JPG"],
+      ["chartreux.jpg", "Mèo Chartreux", "Chân dung", "Stephanemartin", "CC BY-SA 3.0", "Chartreux-cat-edouard-marie.jpg"],
+      ["gato.jpg", "Chân dung mèo", "Chân dung", "José Reynaldo da Fonseca", "CC BY 2.5", "Gato_(2)_REFON.jpg"],
+      ["mandalay.jpg", "Mèo đường phố trên đồi Mandalay, Myanmar", "Khắp thế giới", "Jakub Hałun", "CC BY-SA 4.0", "20160729_-_Stray_cat_-_Mandalay_Hill_-_Mandalay,_Myanmar_-_5862.jpg"],
+      ["piran.jpg", "Một chú mèo ở Piran, Slovenia", "Khắp thế giới", "Jakub Hałun", "CC BY 4.0", "Cat_in_Piran,_Slovenia,_20240504_1600_8594.jpg"],
+      ["livorno.jpg", "Mèo đường phố ở Livorno, Ý", "Khắp thế giới", "Lucarelli", "CC BY-SA 3.0", "Gatta_randagia_Livorno.JPG"]
+    ];
+
+    // Find the empty containers on the page so we can fill them.
+    const gallery = document.getElementById("gallery");
+    const filters = document.getElementById("filters");
+    const credits = document.getElementById("credits");
+
+    let shown = photos.slice(); // the photos that match the current filter (starts as a copy of all of them)
+    let current = 0;            // position (in "shown") of the photo open in the lightbox
+
+
+    /* ---------- Filter buttons ----------
+       Build the list of tags: "Tất cả" (= "All") first, then every tag used by the photos,
+       with duplicates removed.
+       - photos.map(p => p[2]) makes a new list of just the tags (item 2 of each photo).
+       - filter(...) keeps a tag only the FIRST time it appears
+         (indexOf finds the first position of that tag; if it isn't this position, it's a repeat).
+       "p => p[2]" is an arrow function: a short way to write function (p) { return p[2]; } */
+    const tags = ["Tất cả"].concat(photos.map(p => p[2]).filter((t, i, arr) => arr.indexOf(t) === i));
+
+    // Make one <button> for each tag.
+    tags.forEach(function (tag) {
+      const b = document.createElement("button");
+      b.textContent = tag;
+      if (tag === "Tất cả") b.className = "on";  // "Tất cả" (All) starts selected
+
+      // What happens when a filter button is clicked:
+      b.addEventListener("click", function () {
+        // 1. Un-highlight every filter button, then highlight the clicked one.
+        filters.querySelectorAll("button").forEach(x => x.classList.remove("on"));
+        b.classList.add("on");
+        // 2. Choose which photos to show: all of them, or only the ones with this tag.
+        //    (condition ? A : B) means "if condition then A else B".
+        shown = tag === "Tất cả" ? photos.slice() : photos.filter(p => p[2] === tag);
+        // 3. Rebuild the gallery with the new selection.
+        drawGallery();
+      });
+
+      filters.appendChild(b);  // put the button on the page
+    });
+
+
+    /* ---------- Draw the gallery ----------
+       Empties the gallery and creates one clickable thumbnail per photo in "shown". */
+    function drawGallery() {
+      gallery.innerHTML = "";  // remove the old thumbnails
+      shown.forEach(function (p, i) {   // p = the photo's data, i = its position
+        const btn = document.createElement("button");
+        btn.className = "thumb";
+        // innerHTML lets us write HTML as a string. We join (+) the text pieces together.
+        // loading="lazy" = the browser only downloads the image when it is about to scroll into view.
+        btn.innerHTML = '<img loading="lazy" src="images/archive/' + p[0] + '" alt="' + p[1] + '">' +
+                        '<span class="cap">' + p[1] + '</span>' +
+                        '<span class="small muted">' + p[3] + ", " + p[4] + "</span>";
+        // Clicking the thumbnail opens photo number i in the lightbox.
+        btn.addEventListener("click", function () { openPhoto(i); });
+        gallery.appendChild(btn);
+      });
+    }
+
+
+    /* ---------- Credits list ----------
+       One line per photo: "caption" by photographer, licence (source link).
+       encodeURIComponent makes the file name safe to put in a web address
+       (e.g. it turns spaces and Vietnamese letters into %-codes). */
+    photos.forEach(function (p) {
+      credits.insertAdjacentHTML("beforeend",   // "beforeend" = add at the end of the list
+        '<li>"' + p[1] + '" của ' + p[3] + ", " + p[4] +
+        ' (<a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(p[5]) +
+        '" target="_blank" rel="noopener">nguồn</a>)</li>');
+    });
+
+
+    /* ---------- Lightbox (big photo viewer) ---------- */
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lb-img");
+    const lbCap = document.getElementById("lb-cap");
+
+    // Open the photo at position i of the "shown" list.
+    function openPhoto(i) {
+      // The % (remainder) trick makes the numbers wrap around:
+      // going "next" from the last photo goes back to the first,
+      // and "prev" from the first (i = -1) goes to the last.
+      current = (i + shown.length) % shown.length;
+      const p = shown[current];
+      lbImg.src = "images/archive/" + p[0];
+      lbImg.alt = p[1];
+      lbCap.textContent = p[1] + " (" + p[3] + ", " + p[4] + ")";
+      lb.classList.add("open");  // CSS: .lightbox.open { display: flex } makes it visible
+    }
+
+    function closePhoto() { lb.classList.remove("open"); }
+
+    // The three buttons under the big photo.
+    document.getElementById("lb-prev").addEventListener("click", () => openPhoto(current - 1));
+    document.getElementById("lb-next").addEventListener("click", () => openPhoto(current + 1));
+    document.getElementById("lb-close").addEventListener("click", closePhoto);
+
+    // Clicking the dark background (but not the photo or buttons) also closes it.
+    // e.target is the exact element that was clicked.
+    lb.addEventListener("click", function (e) { if (e.target === lb) closePhoto(); });
+
+    // Keyboard controls: Escape closes, left/right arrows change photo.
+    document.addEventListener("keydown", function (e) {
+      if (!lb.classList.contains("open")) return;  // ignore keys when the viewer is closed
+      if (e.key === "Escape") closePhoto();
+      if (e.key === "ArrowLeft") openPhoto(current - 1);
+      if (e.key === "ArrowRight") openPhoto(current + 1);
+    });
+
+    // Draw the gallery for the first time when the page loads.
+    drawGallery();
+  </script>
+</body>
+</html>

@@ -1,14 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- game.html — the GAME page: "Burger Cat".
+     A cat at the bottom of the screen moves left and right to catch falling
+     burgers (+1 point) and avoid broccoli (-1 life). Every 10 burgers the food
+     falls faster. The game is drawn on a <canvas>, which is a blank rectangle
+     that JavaScript can draw shapes, text and emojis on.
+
+     How the game runs (the "game loop"):
+       about 60 times every second the browser calls loop(), which
+         1. update(): moves everything and checks for catches (the rules)
+         2. draw():   clears the canvas and draws everything in its new place
+       Doing this very fast makes it look like smooth movement, like a flip-book. -->
+<html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fun Zone | Burger Cat Corner</title>
+  <title>Trò chơi | Burger Cat Corner</title>
   <link rel="stylesheet" href="style.css">
+  <!-- Extra styles that only this page needs, so they are written here
+       instead of in style.css. -->
   <style>
+    /* The row of Score / Lives / Best boxes above the game. */
     .scoreboard {
       display: flex;
-      justify-content: space-between;
+      justify-content: space-between;  /* spread the 3 boxes across the row */
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 12px;
@@ -22,16 +36,18 @@
       font-weight: 800;
     }
 
+    /* The game area. The canvas really is 600x400 pixels inside (set in the
+       HTML), but CSS lets it shrink to fit narrow phone screens (width: 100%). */
     canvas {
       display: block;
       width: 100%;
       max-width: 600px;
-      margin: 0 auto;
+      margin: 0 auto;              /* centre it */
       border-radius: 20px;
       border: 4px solid white;
       box-shadow: 0 0 0 4px var(--purple), 0 12px 34px rgba(139, 92, 246, 0.4);
-      background: linear-gradient(180deg, #bfe6ff, #fde2ff);
-      touch-action: none;
+      background: linear-gradient(180deg, #bfe6ff, #fde2ff);  /* sky colours */
+      touch-action: none;          /* on phones, dragging on the game must not scroll the page */
       cursor: pointer;
     }
 
@@ -44,88 +60,132 @@
   </style>
 </head>
 <body>
+  <!-- ===== Header and menu (same on every page) ===== -->
   <header>
-    <h1>Fun Zone</h1>
-    <p class="tagline">Take a break and play!</p>
+    <h1>🎮 Trò chơi</h1>
+    <p class="tagline">Nghỉ học về mèo một chút và hóa thân thành mèo nào!</p>
     <nav>
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="work.html">Projects</a>
-      <a href="game.html">Fun Zone</a>
+      <a href="index.html">Trang chủ</a>
+      <a href="info.html">Thông tin</a>
+      <a href="archives.html">Kho lưu trữ</a>
+      <a href="game.html">Trò chơi</a>
+      <a href="about.html">Về chúng tôi</a>
     </nav>
   </header>
 
   <main>
     <section>
-      <h2>Burger Cat</h2>
+      <h2>Mèo Burger</h2>
       <p>
-        The cat is hungry! Catch the falling cheeseburgers 🍔 but stay away from the
-        broccoli 🥦. Every 10 burgers the food falls faster.
+        Chú mèo đang đói! Hãy bắt những chiếc burger phô mai 🍔 đang rơi, nhưng tránh xa
+        bông cải xanh 🥦. Cứ mỗi 10 chiếc burger, đồ ăn sẽ rơi nhanh hơn.
       </p>
+      <!-- How to play -->
       <ul>
-        <li>Computer: move with the <b>arrow keys</b> or <b>A / D</b>, or move your mouse</li>
-        <li>Phone: drag your finger across the game</li>
-        <li>You have 3 lives ❤️. Catching broccoli loses one. Missing a burger is okay!</li>
+        <li>Máy tính: di chuyển bằng <b>phím mũi tên</b> hoặc <b>A / D</b>, hoặc di chuột</li>
+        <li>Điện thoại: kéo ngón tay trên màn hình trò chơi</li>
+        <li>Bạn có 3 mạng ❤️. Bắt phải bông cải sẽ mất một mạng. Để lỡ burger thì không sao!</li>
       </ul>
 
-      <div class="scoreboard">
-        <span id="score">Score: 0</span>
-        <span id="lives">Lives: ❤️❤️❤️</span>
-        <span id="best">Best: 0</span>
+      <!-- Player name for the leaderboard. maxlength stops very long names. -->
+      <div class="form-row">
+        <label for="player-name">Tên của bạn:</label>
+        <input type="text" id="player-name" maxlength="15" placeholder="Mèo ẩn danh">
       </div>
 
+      <!-- Scoreboard: JavaScript changes the text inside these using their ids. -->
+      <div class="scoreboard">
+        <span id="score">Điểm: 0</span>
+        <span id="lives">Mạng: ❤️❤️❤️</span>
+        <span id="best">Kỷ lục: 0</span>
+      </div>
+
+      <!-- The drawing area for the game: 600 pixels wide, 400 pixels tall. -->
       <canvas id="game" width="600" height="400"></canvas>
-      <button class="btn" id="start-button">Start Game</button>
+      <button class="btn" id="start-button">Bắt đầu</button>
+    </section>
+
+    <!-- Leaderboard: the 5 best scores, saved in this browser.
+         <ol> is an ordered (numbered) list; JavaScript fills in the <li> items. -->
+    <section>
+      <h2>🏆 Bảng xếp hạng</h2>
+      <ol class="leaderboard" id="leaderboard"></ol>
+      <button class="btn" id="clear-board">Xóa bảng xếp hạng</button>
     </section>
   </main>
 
   <script src="script.js"></script>
   <script>
+    /* =================== Setup =================== */
+
+    // Get the canvas and its "2d context". The context (ctx) is the object
+    // that has all the drawing commands: fillRect, fillText, arc, ...
     const canvas = document.getElementById("game");
     const ctx = canvas.getContext("2d");
+
+    // The parts of the page that JavaScript needs to change.
     const scoreText = document.getElementById("score");
     const livesText = document.getElementById("lives");
     const bestText = document.getElementById("best");
     const startButton = document.getElementById("start-button");
 
-    // The player (a cat) at the bottom of the screen
+    // The player (a cat) at the bottom of the screen.
+    // x = position of its centre, width = how wide it is for catching,
+    // speed = how many pixels it moves per frame with the keyboard.
     const cat = { x: 300, width: 60, speed: 7 };
 
-    let foods = [];
-    let effects = []; // "+1" popups and little sparkles
+    // Game state variables ("let" because they change during the game).
+    let foods = [];     // every burger/broccoli currently falling
+    let effects = [];   // "+1" popups and little sparkles
     let score = 0;
     let lives = 3;
-    let fallSpeed = 2;
-    let spawnTimer = 0;
-    let shake = 0; // screen shake when you eat broccoli
-    let playing = false;
+    let fallSpeed = 2;  // base falling speed (pixels per frame); goes up as you score
+    let spawnTimer = 0; // counts down; when it reaches 0 a new food is dropped
+    let shake = 0;      // screen shake when you eat broccoli (counts down to 0)
+    let playing = false;  // true while a game is running
+
+    // The best score is saved in localStorage: a small storage area in the
+    // browser that is kept even after the page is closed.
+    // Number(...) turns the saved text into a number; "|| 0" uses 0 if nothing is saved yet.
     let best = Number(localStorage.getItem("burgerCatBest")) || 0;
 
+    // keys remembers which keyboard keys are being held down right now,
+    // e.g. keys["ArrowLeft"] = true while the left arrow is pressed.
     const keys = {};
-    bestText.textContent = "Best: " + best;
+    bestText.textContent = "Kỷ lục: " + best;
 
-    // ----- Controls -----
+
+    /* =================== Controls =================== */
+
+    // When a key is pressed down, remember it.
     document.addEventListener("keydown", function (e) {
       keys[e.key] = true;
       if (playing && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
-        e.preventDefault(); // stop the page scrolling sideways
+        e.preventDefault(); // stop the arrow keys from also scrolling the page sideways
       }
     });
 
+    // When the key is let go, forget it.
     document.addEventListener("keyup", function (e) {
       keys[e.key] = false;
     });
 
-    // Mouse or finger: move the cat to where the pointer is
+    // Mouse or finger: move the cat to where the pointer is.
     canvas.addEventListener("pointermove", function (e) {
       if (!playing) return; // only move the cat while the game is running
+      // The canvas may be shown smaller than 600px on a phone, so we convert
+      // the pointer position from "screen pixels" into "canvas pixels":
+      // (distance from the canvas's left edge) x (real width / displayed width).
       const box = canvas.getBoundingClientRect();
       cat.x = (e.clientX - box.left) * (canvas.width / box.width);
     });
 
     startButton.addEventListener("click", startGame);
 
-    // ----- Game logic -----
+
+    /* =================== Game logic =================== */
+
+    // Reset everything to the starting values and begin a new game.
     function startGame() {
       foods = [];
       effects = [];
@@ -134,34 +194,42 @@
       fallSpeed = 2;
       spawnTimer = 0;
       shake = 0;
-      cat.x = canvas.width / 2;
+      cat.x = canvas.width / 2;   // cat starts in the middle
       playing = true;
-      startButton.textContent = "Restart";
+      startButton.textContent = "Chơi lại";
       updateScoreboard();
     }
 
+    // Add one new falling item at a random place along the top.
     function spawnFood() {
-      // About 1 in 4 things that fall is broccoli
+      // Math.random() < 0.25 is true 25% of the time, so about 1 in 4 is broccoli.
       const isBroccoli = Math.random() < 0.25;
+      // Each food is an object with its own position, type and speed.
       foods.push({
-        x: 20 + Math.random() * (canvas.width - 40),
-        y: -20,
-        type: isBroccoli ? "broccoli" : "burger",
-        speed: fallSpeed + Math.random()
+        x: 20 + Math.random() * (canvas.width - 40), // random x, at least 20px from each side
+        y: -20,                                      // start just above the top edge (off screen)
+        type: isBroccoli ? "broccoli" : "burger",    // ? : means "if true use the first, else the second"
+        speed: fallSpeed + Math.random()             // a little random so they don't all fall together
       });
     }
 
+    // A floating text like "+1" or "Yuck!" that rises and fades.
+    // life = how many frames it stays (40 frames is about 2/3 of a second).
     function addPopup(text, x, y, color) {
       effects.push({ kind: "text", text: text, x: x, y: y, color: color, life: 40 });
     }
 
+    // 8 small yellow dots that fly out in a circle (like a little firework).
     function addSparkles(x, y) {
       for (let i = 0; i < 8; i++) {
+        // Split the full circle (2π radians = 360°) into 8 equal directions.
         const angle = (Math.PI * 2 * i) / 8;
         effects.push({
           kind: "spark",
           x: x,
           y: y,
+          // cos and sin turn the direction (angle) into x and y speeds
+          // (trigonometry: cos = horizontal part, sin = vertical part).
           vx: Math.cos(angle) * 3,
           vy: Math.sin(angle) * 3,
           life: 25
@@ -169,44 +237,53 @@
       }
     }
 
+    // update() = the RULES of the game. It runs once every frame.
     function update() {
-      // effects keep moving even after game over
+      // Move the effects. They keep moving even after game over.
+      // We loop BACKWARDS because we may delete items with splice(); going
+      // forwards would skip the item that slides into the deleted position.
       for (let i = effects.length - 1; i >= 0; i--) {
         const fx = effects[i];
-        fx.life--;
+        fx.life--;                     // one frame older
         if (fx.kind === "text") {
-          fx.y -= 1.2;
+          fx.y -= 1.2;                 // text floats upwards
         } else {
-          fx.x += fx.vx;
+          fx.x += fx.vx;               // sparks fly outwards
           fx.y += fx.vy;
         }
-        if (fx.life <= 0) effects.splice(i, 1);
+        if (fx.life <= 0) effects.splice(i, 1);  // remove it when its time is up
       }
-      if (shake > 0) shake--;
+      if (shake > 0) shake--;          // the shake slowly calms down
 
-      if (!playing) return;
+      if (!playing) return;            // nothing else to do if the game is not running
 
-      // Move the cat with the keyboard
+      // Move the cat with the keyboard (arrow keys or A/D, upper or lower case).
       if (keys["ArrowLeft"] || keys["a"] || keys["A"]) cat.x -= cat.speed;
       if (keys["ArrowRight"] || keys["d"] || keys["D"]) cat.x += cat.speed;
 
-      // Keep the cat inside the box
+      // Keep the cat inside the box: Math.max/Math.min "clamp" x between
+      // half a cat from the left edge and half a cat from the right edge.
       const half = cat.width / 2;
       cat.x = Math.max(half, Math.min(canvas.width - half, cat.x));
 
-      // Drop new food every so often (faster when the game is harder)
+      // Drop new food every so often. The faster the game, the shorter the
+      // wait (70 - fallSpeed * 8 frames), but never less than 25 frames.
       spawnTimer--;
       if (spawnTimer <= 0) {
         spawnFood();
         spawnTimer = Math.max(25, 70 - fallSpeed * 8);
       }
 
-      const catTop = canvas.height - 50;
+      const catTop = canvas.height - 50;  // the y position where the cat's head is
 
+      // Move every food down and check if it was caught (backwards loop again, because of splice).
       for (let i = foods.length - 1; i >= 0; i--) {
         const food = foods[i];
         food.y += food.speed;
 
+        // COLLISION CHECK: the food is "caught" if it is at the cat's height
+        // (between catTop and catTop + 30) AND close enough sideways
+        // (Math.abs gives the distance, ignoring left/right).
         const caught = food.y > catTop && food.y < catTop + 30 &&
                        Math.abs(food.x - cat.x) < half + 10;
 
@@ -215,39 +292,111 @@
             score++;
             addPopup("+1", food.x, food.y, "#ff4fa3");
             addSparkles(food.x, food.y);
+            // % gives the remainder: score % 10 === 0 is true at 10, 20, 30...
             if (score % 10 === 0) {
-              fallSpeed += 0.7;
-              addPopup("FASTER!", canvas.width / 2, canvas.height / 2, "#8b5cf6");
+              fallSpeed += 0.7;   // level up: everything falls faster
+              addPopup("NHANH HƠN!", canvas.width / 2, canvas.height / 2, "#8b5cf6");
             }
           } else {
-            lives--;
-            shake = 15;
-            addPopup("Yuck!", food.x, food.y, "#2f9e44");
+            lives--;              // broccoli costs a life
+            shake = 15;           // start a screen shake
+            addPopup("Ọe!", food.x, food.y, "#2f9e44");
           }
-          foods.splice(i, 1);
+          foods.splice(i, 1);     // remove the eaten food
         } else if (food.y > canvas.height + 20) {
-          foods.splice(i, 1);
+          foods.splice(i, 1);     // it fell off the bottom: remove it (missing is allowed)
         }
       }
 
       updateScoreboard();
 
+      // GAME OVER when there are no lives left.
       if (lives <= 0) {
         playing = false;
+        // Save a new best score in localStorage so it is remembered next visit.
         if (score > best) {
           best = score;
           localStorage.setItem("burgerCatBest", best);
-          bestText.textContent = "Best: " + best;
+          bestText.textContent = "Kỷ lục: " + best;
         }
+        addToLeaderboard(score);   // save this game's result to the top-5 list
       }
     }
 
-    function updateScoreboard() {
-      scoreText.textContent = "Score: " + score;
-      livesText.textContent = "Lives: " + (lives > 0 ? "❤️".repeat(lives) : "💀");
+
+    /* =================== Leaderboard (top 5) ===================
+       The list is an array of RECORDS (objects), each with two FIELDS:
+         [ { name: "Duy Bach", score: 23 }, { name: "Son Nam", score: 18 }, ... ]
+       localStorage can only store TEXT, so we convert the array to text with
+       JSON.stringify when saving, and back into an array with JSON.parse when loading. */
+
+    const boardList = document.getElementById("leaderboard");
+    const nameInput = document.getElementById("player-name");
+
+    // Load the saved list. If nothing is saved yet, getItem gives null and we use "[]" (empty list).
+    function loadBoard() {
+      return JSON.parse(localStorage.getItem("burgerCatTop5") || "[]");
     }
 
-    // ----- Drawing -----
+    function addToLeaderboard(newScore) {
+      // Use the typed name, or "Mèo ẩn danh" (Anonymous cat) if the box is empty.
+      const name = nameInput.value.trim() || "Mèo ẩn danh";
+      const board = loadBoard();
+
+      // INSERTION: find the first position where the new score is bigger than
+      // the score already there, and insert it before that. This keeps the
+      // list in order from highest to lowest without sorting everything again.
+      let pos = 0;
+      while (pos < board.length && board[pos].score >= newScore) pos++;
+      board.splice(pos, 0, { name: name, score: newScore });  // splice(position, delete 0, add item)
+
+      // Keep only the top 5 and save the list as text.
+      localStorage.setItem("burgerCatTop5", JSON.stringify(board.slice(0, 5)));
+      drawBoard();
+    }
+
+    // Show the list on the page.
+    function drawBoard() {
+      const board = loadBoard();
+      boardList.innerHTML = "";
+      if (board.length === 0) {
+        boardList.innerHTML = '<li><span>Chưa có ai chơi. Hãy là người đầu tiên!</span></li>';
+        return;
+      }
+      board.forEach(function (entry) {
+        const li = document.createElement("li");
+        // We build the name with textContent (not innerHTML) so that if someone
+        // types HTML code as their name, it is shown as plain text and not run.
+        // This is a basic security habit when showing what users typed.
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = entry.name;
+        const scoreSpan = document.createElement("b");
+        scoreSpan.textContent = entry.score + " 🍔";
+        li.append(nameSpan, scoreSpan);
+        boardList.appendChild(li);
+      });
+    }
+
+    // Button to wipe the leaderboard. confirm() shows an OK/Cancel box first.
+    document.getElementById("clear-board").addEventListener("click", function () {
+      if (confirm("Xóa toàn bộ bảng xếp hạng?")) {
+        localStorage.removeItem("burgerCatTop5");
+        drawBoard();
+      }
+    });
+
+    drawBoard();  // show the saved leaderboard when the page opens
+
+    // Show the current score and one heart per life (or a skull at 0 lives).
+    function updateScoreboard() {
+      scoreText.textContent = "Điểm: " + score;
+      livesText.textContent = "Mạng: " + (lives > 0 ? "❤️".repeat(lives) : "💀");
+    }
+
+
+    /* =================== Drawing =================== */
+
+    // Helper: write centred text across the canvas at height y.
     function drawText(text, size, y) {
       ctx.font = "bold " + size + "px 'Baloo 2', 'Comic Sans MS', cursive, sans-serif";
       ctx.fillStyle = "#2a1f3d";
@@ -255,31 +404,38 @@
       ctx.fillText(text, canvas.width / 2, y);
     }
 
+    // draw() = what you SEE. It runs once every frame, after update().
     function draw() {
+      // Wipe the whole canvas clean, then draw everything again in its new position.
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+      // save() remembers the current drawing settings so restore() can undo
+      // the shake offset afterwards.
       ctx.save();
       if (shake > 0) {
+        // Move the whole drawing by a small random amount = screen shake.
         ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
       }
 
-      // Grass at the bottom
+      // Grass at the bottom (a green rectangle, slightly wider than the canvas
+      // so the edges don't show while shaking).
       ctx.fillStyle = "#9bd77a";
       ctx.fillRect(-20, canvas.height - 15, canvas.width + 40, 35);
 
-      // Falling food
+      // Falling food, drawn as emojis (emojis are just text characters).
       ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
+      ctx.textBaseline = "middle";   // so (x, y) is the centre of the emoji
       ctx.font = "30px sans-serif";
       for (const food of foods) {
         ctx.fillText(food.type === "burger" ? "🍔" : "🥦", food.x, food.y);
       }
 
-      // The cat
+      // The cat.
       ctx.font = "46px sans-serif";
       ctx.fillText("🐱", cat.x, canvas.height - 38);
 
-      // Effects
+      // Effects. globalAlpha is transparency (1 = solid, 0 = invisible);
+      // life / 40 goes from 1 down to 0, so each effect fades out as it ages.
       for (const fx of effects) {
         if (fx.kind === "text") {
           ctx.globalAlpha = fx.life / 40;
@@ -290,35 +446,41 @@
           ctx.globalAlpha = fx.life / 25;
           ctx.fillStyle = "#ffd23f";
           ctx.beginPath();
-          ctx.arc(fx.x, fx.y, 4, 0, Math.PI * 2);
+          ctx.arc(fx.x, fx.y, 4, 0, Math.PI * 2);  // a full circle of radius 4
           ctx.fill();
         }
       }
-      ctx.globalAlpha = 1;
-      ctx.restore();
+      ctx.globalAlpha = 1;   // back to fully solid
+      ctx.restore();         // undo the shake offset
 
+      // When not playing, cover the game with a white see-through layer and a message.
       ctx.textBaseline = "alphabetic";
       if (!playing) {
         ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         if (lives <= 0) {
-          drawText("Game over!", 44, 170);
-          drawText("You caught " + score + " burgers", 26, 215);
-          drawText("Press Restart to play again", 20, 255);
+          // After a game has ended.
+          drawText("Thua rồi!", 44, 170);
+          drawText("Bạn đã bắt được " + score + " chiếc burger", 26, 215);
+          drawText("Bấm Chơi lại để chơi tiếp", 20, 255);
         } else {
-          drawText("Burger Cat", 44, 180);
-          drawText("Press Start Game to play", 22, 225);
+          // Before the first game.
+          drawText("Mèo Burger", 44, 180);
+          drawText("Bấm Bắt đầu để chơi", 22, 225);
         }
       }
     }
 
+    // The game loop. requestAnimationFrame asks the browser to call loop()
+    // again just before the next screen refresh (usually 60 times a second).
+    // Because loop() asks for itself again every time, it runs forever.
     function loop() {
       update();
       draw();
       requestAnimationFrame(loop);
     }
 
-    loop();
+    loop();  // start the loop once; it keeps itself going from here
   </script>
 </body>
 </html>

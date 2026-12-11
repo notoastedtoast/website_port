@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<!-- info.html — the INFORMATION page: our cat guide, written in Vietnamese.
+     It is made of 8 <section>s (body, age, a cat's day, senses, body language,
+     food, breeds, care). Each section has an id (e.g. id="age") so the
+     "jump to" links at the top (href="#age") can scroll straight to it.
+
+     The 4 charts are NOT pictures: they are built from plain <div>s.
+     The HTML only contains empty boxes (e.g. <div id="age-bars">); the
+     JavaScript at the bottom of this file reads the data and creates the
+     bars inside them. The look of the bars is in style.css. -->
+<html lang="vi">  <!-- lang="vi" tells the browser (and screen readers) that the page is in Vietnamese -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thông tin | Burger Cat Corner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📖 Cẩm nang về mèo</h1>
+    <p class="tagline">Mọi điều bạn cần biết về loài mèo</p>
+    <nav>
+      <a href="index.html">Trang chủ</a>
+      <a href="info.html">Thông tin</a>
+      <a href="archives.html">Kho lưu trữ</a>
+      <a href="game.html">Trò chơi</a>
+      <a href="about.html">Về chúng tôi</a>
+    </nav>
+  </header>
+
+  <main class="wide">
+    <!-- ===== Intro: text + photo side by side, and "jump to" links to each section ===== -->
+    <section class="hero">
+      <div>
+        <h2>Làm quen với loài mèo</h2>
+        <p>
+          Mèo nhà (<i>Felis catus</i>) là loài thợ săn nhỏ ăn thịt. Chúng bắt đầu sống gần con người
+          từ khoảng 10.000 năm trước, khi người nông dân trữ ngũ cốc và chuột kéo đến ăn.
+          Ngày nay trên thế giới có hàng trăm triệu chú mèo được nuôi làm thú cưng.
+        </p>
+        <p>Chuyển nhanh đến một phần của cẩm nang:</p>
+        <div class="toc">
+          <a class="chip" href="#body">🧬 Cơ thể</a>
+          <a class="chip" href="#age">🎂 Tuổi</a>
+          <a class="chip" href="#day">😴 Một ngày của mèo</a>
+          <a class="chip" href="#senses">👀 Giác quan</a>
+          <a class="chip" href="#talk">🐾 Ngôn ngữ cơ thể</a>
+          <a class="chip" href="#food">🍗 Thức ăn</a>
+          <a class="chip" href="#breeds">🐈 Giống mèo</a>
+          <a class="chip" href="#quiz">🧩 Trắc nghiệm</a>
+          <a class="chip" href="#care">🧴 Chăm sóc</a>
+        </div>
+      </div>
+      <figure>
+        <img src="images/archive/face.jpg" alt="Cận cảnh khuôn mặt mèo với đôi mắt xanh lá và bộ ria dài">
+        <figcaption>Ảnh: Dario Crespi, CC BY-SA 4.0</figcaption>
+      </figure>
+    </section>
+
+    <!-- ===== Body: infographic of 8 stat tiles (icon, big number, label) ===== -->
+    <section id="body">
+      <h2>🧬 Cơ thể của mèo</h2>
+      <p>Cơ thể mèo được "thiết kế" để săn mồi: di chuyển nhẹ nhàng, phản xạ nhanh và nhảy rất cao.</p>
+      <div class="stats">
+        <div class="stat"><span class="icon">🦴</span><span class="num">~230</span><span class="label">chiếc xương (người có 206)</span></div>
+        <div class="stat"><span class="icon">🦷</span><span class="num">30</span><span class="label">chiếc răng khi trưởng thành (mèo con có 26)</span></div>
+        <div class="stat"><span class="icon">🌡️</span><span class="num">38–39 °C</span><span class="label">nhiệt độ cơ thể bình thường</span></div>
+        <div class="stat"><span class="icon">💓</span><span class="num">140–220</span><span class="label">nhịp tim mỗi phút</span></div>
+        <div class="stat"><span class="icon">🏃</span><span class="num">48 km/h</span><span class="label">tốc độ tối đa khi chạy nước rút</span></div>
+        <div class="stat"><span class="icon">🦘</span><span class="num">~6×</span><span class="label">chiều dài cơ thể trong một cú nhảy</span></div>
+        <div class="stat"><span class="icon">👂</span><span class="num">32</span><span class="label">cơ ở mỗi tai</span></div>
+        <div class="stat"><span class="icon">〰️</span><span class="num">24</span><span class="label">sợi ria (mỗi bên 12 sợi)</span></div>
+      </div>
+    </section>
+
+    <!-- ===== Age: bar chart (built by JavaScript into #age-bars) + 4 life-stage cards.
+         style="--c: ..." on each card sets its top border colour to match the chart. ===== -->
+    <section id="age">
+      <h2>🎂 Mèo của tôi bằng bao nhiêu tuổi người?</h2>
+      <p>
+        Mèo lớn rất nhanh. Mèo 1 tuổi giống như một thiếu niên 15 tuổi, và mèo 2 tuổi giống như
+        người trưởng thành 24 tuổi. Sau đó, mỗi năm tuổi mèo bằng khoảng 4 năm tuổi người.
+      </p>
+
+      <div class="chart">
+        <p class="chart-title">Tuổi mèo so với tuổi người tương đương</p>
+        <div class="legend">
+          <span><i style="background: var(--series-1)"></i>Mèo con (0–1)</span>
+          <span><i style="background: var(--series-2)"></i>Trưởng thành trẻ (1–6)</span>
+          <span><i style="background: var(--series-3)"></i>Trung niên (7–10)</span>
+          <span><i style="background: var(--series-4)"></i>Mèo già (11+)</span>
+        </div>
+        <div class="vbars" id="age-bars"></div>
+        <div class="vaxis" id="age-axis"></div>
+        <p class="chart-note">Trục dưới: tuổi mèo (năm). Số trên cột: tuổi người. Đường kẻ ngang cách nhau 25 tuổi người. Dựa theo bảng quy đổi tuổi của International Cat Care.</p>
+      </div>
+
+      <!-- Cat age calculator: the user types an age, JavaScript checks it
+           (validation) and works out the human age with a formula.
+           <label for="..."> is linked to the input with the same id, so clicking
+           the label puts the cursor in the box (and screen readers read it out). -->
+      <div class="tool">
+        <h3>🧮 Máy tính tuổi mèo</h3>
+        <div class="form-row">
+          <label for="cat-age">Mèo của bạn bao nhiêu tuổi?</label>
+          <input type="number" id="cat-age" min="0" max="30" step="0.5" placeholder="Ví dụ: 3">
+          <button class="btn" id="age-calc">Tính</button>
+        </div>
+        <p class="result" id="age-result" aria-live="polite"></p>
+      </div>
+
+      <div class="timeline" style="margin-top: 16px">
+        <div class="card" style="--c: var(--series-1)">
+          <h3>🍼 Mèo con</h3>
+          <p class="muted small">0–1 tuổi</p>
+          <p>Lớn rất nhanh, chơi suốt ngày, cần thức ăn dành cho mèo con và những mũi tiêm phòng đầu tiên.</p>
+        </div>
+        <div class="card" style="--c: var(--series-2)">
+          <h3>⚡ Trưởng thành trẻ</h3>
+          <p class="muted small">1–6 tuổi</p>
+          <p>Tràn đầy năng lượng và khỏe mạnh nhất. Hãy chơi với mèo thường xuyên để nó không bị buồn chán.</p>
+        </div>
+        <div class="card" style="--c: var(--series-3)">
+          <h3>😌 Trung niên</h3>
+          <p class="muted small">7–10 tuổi</p>
+          <p>Điềm tĩnh hơn và dễ tăng cân. Hãy để ý lượng thức ăn của mèo.</p>
+        </div>
+        <div class="card" style="--c: var(--series-4)">
+          <h3>👴 Mèo già</h3>
+          <p class="muted small">11 tuổi trở lên</p>
+          <p>Ngủ nhiều hơn và có thể bị cứng khớp. Nên đưa mèo đi khám thú y hai lần mỗi năm.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== A cat's day: one bar split into parts (built by JavaScript into #day-bar) ===== -->
+    <section id="day">
+      <h2>😴 Một ngày của mèo</h2>
+      <p>
+        Mèo là loài <b>hoạt động lúc chạng vạng</b>: chúng năng động nhất vào lúc bình minh và hoàng hôn,
+        cũng là lúc con mồi hoạt động nhiều nhất. Thời gian còn lại chúng chủ yếu ngủ và liếm lông.
+      </p>
+      <div class="chart">
+        <p class="chart-title">Một chú mèo trưởng thành nuôi trong nhà dùng 24 giờ như thế nào</p>
+        <div class="legend" id="day-legend"></div>
+        <div class="daybar" id="day-bar"></div>
+        <div class="dayscale"><span>0 giờ</span><span>6 giờ</span><span>12 giờ</span><span>18 giờ</span><span>24 giờ</span></div>
+        <p class="chart-note">Số liệu trung bình ước tính, mỗi chú mèo một khác. Mèo con và mèo già còn ngủ nhiều hơn (tới 20 giờ).</p>
+      </div>
+    </section>
+
+    <!-- ===== Senses: cat vs human bars (built by JavaScript into #senses-chart) + explanation list ===== -->
+    <section id="senses">
+      <h2>👀 Giác quan của mèo và của người</h2>
+      <div class="hero" style="align-items: start">
+        <div class="chart">
+          <p class="chart-title">Mèo và người</p>
+          <div class="legend">
+            <span><i style="background: var(--series-2)"></i>Mèo</span>
+            <span><i style="background: var(--series-1)"></i>Người</span>
+          </div>
+          <div class="pairs" id="senses-chart"></div>
+          <p class="chart-note">Mỗi hàng có thang đo riêng (giá trị lớn hơn là dài nhất). Các số liệu là con số gần đúng thường được trích dẫn.</p>
+        </div>
+        <div>
+          <ul>
+            <li><b>Thính giác:</b> mèo nghe được tiếng chít chít rất cao của chuột mà người hoàn toàn không nghe thấy.</li>
+            <li><b>Khứu giác:</b> mèo còn có một cơ quan ngửi thứ hai ở vòm miệng. Khi mèo há miệng và làm mặt
+              nhăn nhó, đó là lúc nó đang "nếm" mùi.</li>
+            <li><b>Nhìn ban đêm:</b> một lớp phản quang phía sau mắt (<i>tapetum lucidum</i>) phản chiếu ánh sáng,
+              vì vậy mắt mèo phát sáng trong ảnh chụp.</li>
+            <li><b>Màu sắc:</b> mèo thấy được màu xanh dương và xanh lá, nhưng màu đỏ trông nhạt hoặc xám với chúng.</li>
+            <li><b>Ria mép:</b> cảm nhận được những chuyển động rất nhỏ của không khí và giúp mèo đo khe hở trong bóng tối.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Body language: 8 cards. The coloured tag shows the mood: ok = green, meh = yellow, no = red ===== -->
+    <section id="talk">
+      <h2>🐾 Cách hiểu chú mèo của bạn</h2>
+      <p>Mèo ít khi kêu meo meo với nhau. Chúng "nói chuyện" bằng đuôi, tai, mắt và cả cơ thể.</p>
+      <div class="grid cols-4">
+        <div class="card"><div class="big">🐈⬆️</div><h3>Đuôi dựng thẳng</h3><span class="tag ok">Vui vẻ</span><p>"Chào bạn! Mình rất vui được gặp bạn." Chóp đuôi cong lại là càng thân thiện.</p></div>
+        <div class="card"><div class="big">🐈💥</div><h3>Đuôi xù lên</h3><span class="tag no">Sợ hãi</span><p>Mèo đang cố làm mình trông to hơn. Hãy để nó yên.</p></div>
+        <div class="card"><div class="big">🐈〰️</div><h3>Đuôi quẫy</h3><span class="tag meh">Khó chịu</span><p>Quất đuôi nhanh hoặc đập đuôi nghĩa là "thôi đi". Đến lúc ngừng vuốt ve rồi.</p></div>
+        <div class="card"><div class="big">😑</div><h3>Chớp mắt chậm</h3><span class="tag ok">Tin tưởng</span><p>Một "nụ hôn mèo". Hãy chớp mắt chậm lại, có thể mèo sẽ đáp lại bạn.</p></div>
+        <div class="card"><div class="big">👂⬅️</div><h3>Tai cụp ra sau</h3><span class="tag no">Sợ / tức giận</span><p>Thường đi kèm tiếng khè. Đừng chạm vào.</p></div>
+        <div class="card"><div class="big">👂⬆️</div><h3>Tai hướng về trước</h3><span class="tag ok">Tò mò</span><p>Mèo đang thích thú và chú ý.</p></div>
+        <div class="card"><div class="big">🙃</div><h3>Phơi bụng</h3><span class="tag meh">Thư giãn, cẩn thận!</span><p>Thể hiện sự tin tưởng, nhưng nhiều chú mèo vẫn không thích bị xoa bụng.</p></div>
+        <div class="card"><div class="big">🍞</div><h3>Nhào bột</h3><span class="tag ok">Hài lòng</span><p>Dùng chân "nhào bánh", một thói quen còn lại từ khi còn là mèo con.</p></div>
+      </div>
+      <p class="small muted">Âm thanh cũng vậy: <b>gừ gừ</b> thường là đang vui (nhưng mèo cũng gừ gừ khi bị đau),
+        <b>kêu líu ríu</b> thường là phấn khích khi thấy con mồi, còn <b>khè</b> nghĩa là tránh xa ra.</p>
+    </section>
+
+    <!-- ===== Food: two cards side by side, safe foods (green) and dangerous foods (red) ===== -->
+    <section id="food">
+      <h2>🍗 Mèo ăn được gì?</h2>
+      <p>
+        Mèo là <b>động vật ăn thịt bắt buộc</b>: chúng <i>phải</i> ăn thịt. Mèo cần một chất gọi là
+        <b>taurine</b> có trong thịt, nên mèo không thể sống bằng chế độ ăn chay. Thức ăn cho mèo chất lượng tốt
+        có đủ mọi thứ chúng cần, và luôn phải có nước sạch cho mèo uống.
+      </p>
+      <div class="food-cols">
+        <div class="card safe">
+          <h3>✅ Được ăn một ít làm phần thưởng</h3>
+          <ul>
+            <li>🍗 Thịt gà hoặc gà tây luộc chín (bỏ xương, không nêm gia vị)</li>
+            <li>🐟 Cá nấu chín đã bỏ xương, thỉnh thoảng thôi</li>
+            <li>🥚 Trứng nấu chín, không gia vị</li>
+            <li>🎃 Bí đỏ nấu chín, không gia vị</li>
+            <li>🌱 Cỏ mèo</li>
+          </ul>
+        </div>
+        <div class="card danger">
+          <h3>❌ Nguy hiểm, tuyệt đối không cho ăn</h3>
+          <ul>
+            <li>🌸 <b>Hoa ly (hoa loa kèn)</b>: chỉ một chút phấn hoa cũng có thể gây suy thận</li>
+            <li>🧅 Hành, tỏi, hẹ</li>
+            <li>🍫 Sô-cô-la, cà phê và nước tăng lực</li>
+            <li>🍇 Nho và nho khô</li>
+            <li>🍺 Rượu bia và bột bánh mì sống</li>
+            <li>💊 Thuốc của người (paracetamol có thể gây chết mèo)</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small muted">🥛 Còn sữa thì sao? Phần lớn mèo trưởng thành không tiêu hóa được đường lactose, nên uống sữa thường bị đau bụng.
+        Nếu mèo ăn phải thứ gì nguy hiểm, hãy đưa ngay đến bác sĩ thú y.</p>
+    </section>
+
+    <!-- ===== Breeds: a table whose rows are created by JavaScript inside <tbody id="breed-rows"> ===== -->
+    <section id="breeds">
+      <h2>🐈 Các giống mèo phổ biến</h2>
+      <div class="hero breeds-layout">
+        <div class="chart table-wrap">
+          <p class="chart-title">Cân nặng khi trưởng thành, mức năng động và nhu cầu chải lông</p>
+          <!-- Search box and sort controls. The JavaScript at the bottom filters
+               the rows (linear search) and sorts them with a bubble sort. -->
+          <div class="form-row">
+            <label for="breed-search">🔍 Tìm:</label>
+            <input type="text" id="breed-search" placeholder="Tên giống mèo...">
+            <label for="breed-sort">Sắp xếp theo:</label>
+            <select id="breed-sort">
+              <option value="none">Mặc định</option>
+              <option value="name">Tên (A → Z)</option>
+              <option value="weight">Cân nặng (nặng nhất trước)</option>
+              <option value="energy">Năng động (cao nhất trước)</option>
+              <option value="grooming">Chải lông (ít nhất trước)</option>
+            </select>
+          </div>
+          <p class="small muted" id="sort-info"></p>
+          <table class="breeds">
+            <thead>
+              <tr>
+                <th>Giống</th>
+                <th>Cân nặng (2 kg ← → 10 kg)</th>
+                <th>Năng động</th>
+                <th>Chải lông</th>
+              </tr>
+            </thead>
+            <tbody id="breed-rows"></tbody>
+          </table>
+          <p class="chart-note">Thanh cân nặng cho thấy khoảng cân nặng thường gặp khi trưởng thành (mỗi vạch là 1 kg); mèo đực thường nặng hơn. Mức năng động và chải lông là đánh giá 1–5 của nhóm.</p>
+        </div>
+        <figure>
+          <img class="photo" src="images/archive/chartreux.jpg" alt="Một chú mèo Chartreux lông xám xanh">
+          <figcaption>Mèo Chartreux, một giống mèo lông xám xanh của Pháp. Ảnh: Stephanemartin, CC BY-SA 3.0</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Breed quiz: 3 questions with radio buttons.
+         Radio buttons with the same name="..." form a group: only one can be
+         chosen. The value="..." is the number the JavaScript uses for scoring. ===== -->
+    <section id="quiz">
+      <h2>🧩 Giống mèo nào hợp với bạn?</h2>
+      <p>Trả lời 3 câu hỏi, máy tính sẽ so sánh câu trả lời với dữ liệu của từng giống mèo trong bảng trên.</p>
+      <div class="tool">
+        <fieldset>
+          <legend>1. Bạn muốn mèo năng động đến mức nào?</legend>
+          <label><input type="radio" name="q-energy" value="1"> 😴 Điềm tĩnh, thích nằm</label>
+          <label><input type="radio" name="q-energy" value="3"> 🙂 Vừa phải</label>
+          <label><input type="radio" name="q-energy" value="5"> ⚡ Rất năng động, thích chơi</label>
+        </fieldset>
+        <fieldset>
+          <legend>2. Bạn có bao nhiêu thời gian để chải lông cho mèo?</legend>
+          <label><input type="radio" name="q-groom" value="1"> Gần như không có</label>
+          <label><input type="radio" name="q-groom" value="3"> Vài lần mỗi tuần</label>
+          <label><input type="radio" name="q-groom" value="5"> Hằng ngày cũng được</label>
+        </fieldset>
+        <fieldset>
+          <legend>3. Bạn thích mèo cỡ nào?</legend>
+          <label><input type="radio" name="q-size" value="4"> 🐱 Nhỏ (khoảng 4 kg)</label>
+          <label><input type="radio" name="q-size" value="5.5"> 🐈 Vừa (khoảng 5–6 kg)</label>
+          <label><input type="radio" name="q-size" value="7.5"> 🦁 To (7 kg trở lên)</label>
+        </fieldset>
+        <button class="btn" id="quiz-go">Tìm giống mèo của tôi!</button>
+        <div class="result" id="quiz-result" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ===== Care: three checklists (daily, weekly, yearly) ===== -->
+    <section id="care">
+      <h2>🧴 Chăm sóc mèo</h2>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>📅 Hằng ngày</h3>
+          <ul class="checklist">
+            <li>Nước sạch và các bữa ăn đúng lượng</li>
+            <li>Dọn khay cát</li>
+            <li>Chơi với mèo 10–15 phút, 2–3 lần</li>
+            <li>Để ý xem mèo có ăn uống và cư xử bình thường không</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🗓️ Hằng tuần</h3>
+          <ul class="checklist">
+            <li>Chải lông (mèo lông dài thì chải hằng ngày)</li>
+            <li>Rửa bát và thay toàn bộ cát</li>
+            <li>Kiểm tra tai, mắt và răng</li>
+            <li>Cắt móng khi cần (khoảng 2–3 tuần một lần)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🏥 Hằng năm</h3>
+          <ul class="checklist">
+            <li>Khám thú y (mèo già thì hai lần mỗi năm)</li>
+            <li>Tiêm phòng, tẩy giun và trị bọ chét</li>
+            <li>Triệt sản cho mèo nhỏ (khoảng 4–6 tháng tuổi)</li>
+            <li>Gắn chip và cập nhật thông tin liên lạc</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small muted">🚽 Quy tắc khay cát: mỗi con mèo một khay <b>cộng thêm một khay nữa</b>, đặt xa chỗ ăn và chỗ uống nước.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Làm với 💖 bởi nhóm Burger Cat Corner. Cẩm nang này chỉ để tham khảo; hãy hỏi bác sĩ thú y về chú mèo của bạn.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    /* =================================================================
+       How the charts work (same idea for all four):
+       1. The data is stored in an array (a list) at the top of each part.
+       2. forEach() goes through the list one item at a time.
+       3. For each item we create an HTML element (a bar), and set CSS
+          variables on it with style.setProperty("--h", ...). style.css
+          uses those variables for the bar's height / width / colour.
+       4. We add a data-tip="..." attribute: script.js shows that text
+          in a tooltip when the mouse is over the bar.
+       ================================================================= */
+
+    // ---------- Chart 1: cat age converted to human age ----------
+    // Each item: [cat age, equivalent human age, life stage 1-4]
+    // (stage decides the colour: 1 kitten, 2 young adult, 3 mature, 4 senior)
+    const ages = [
+      [1, 15, 1], [2, 24, 2], [4, 32, 2], [6, 40, 2], [8, 48, 3],
+      [10, 56, 3], [12, 64, 4], [14, 72, 4], [16, 80, 4], [18, 88, 4]
+    ];
+    // Names of the stages, used in the tooltip. Position 0 is empty so that
+    // stage number 1 matches stageNames[1], and so on.
+    const stageNames = ["", "Mèo con", "Trưởng thành trẻ", "Trung niên", "Mèo già"];
+
+    // The empty boxes in the HTML that we will fill.
+    const ageBars = document.getElementById("age-bars");  // where the bars go
+    const ageAxis = document.getElementById("age-axis");  // where the labels under the bars go
+
+    ages.forEach(function (a) {   // a = one item, e.g. [2, 24, 2]
+      // Make the bar.
+      const bar = document.createElement("div");
+      bar.className = "vbar";
+      // The chart goes from 0 to 100 human years, so the human age is
+      // directly the bar's height in percent (24 years -> 24% tall).
+      bar.style.setProperty("--h", a[1] + "%");
+      // Colour by life stage: stage 2 -> var(--series-2) (orange).
+      bar.style.setProperty("--c", "var(--series-" + a[2] + ")");
+      // Tooltip text, e.g. "Mèo 2 tuổi ≈ 24 tuổi người (Trưởng thành trẻ)".
+      bar.setAttribute("data-tip", "Mèo " + a[0] + " tuổi ≈ " + a[1] + " tuổi người (" + stageNames[a[2]] + ")");
+      // The number shown on top of the bar.
+      bar.innerHTML = "<b>" + a[1] + "</b>";
+      ageBars.appendChild(bar);
+
+      // Make the cat-age label under the bar.
+      const label = document.createElement("span");
+      label.textContent = a[0];
+      ageAxis.appendChild(label);
+    });
+
+    // ---------- Chart 2: a cat's 24 hours (one bar split into parts) ----------
+    // Each item: [activity, number of hours, colour number]
+    // The hours add up to 24.
+    const day = [
+      ["Ngủ", 15, 1],
+      ["Liếm lông", 3, 2],
+      ["Nghỉ ngơi & quan sát", 3, 3],
+      ["Chơi & săn mồi", 2, 4],
+      ["Ăn uống", 1, 5]
+    ];
+    const dayBar = document.getElementById("day-bar");
+    const dayLegend = document.getElementById("day-legend");
+    day.forEach(function (d) {
+      // One coloured part of the bar.
+      const seg = document.createElement("div");
+      seg.className = "hbar-seg";
+      // --v is used by CSS "flex: var(--v)": a part with 15 hours gets
+      // 15 shares of the width, a part with 1 hour gets 1 share.
+      seg.style.setProperty("--v", d[1]);
+      seg.style.setProperty("--c", "var(--series-" + d[2] + ")");
+      // Tooltip also shows the percentage of the day: hours / 24 * 100, rounded.
+      seg.setAttribute("data-tip", d[0] + ": khoảng " + d[1] + " giờ (" + Math.round(d[1] / 24 * 100) + "% một ngày)");
+      seg.innerHTML = "<span>" + d[1] + " h</span>";
+      dayBar.appendChild(seg);
+
+      // Add a matching entry to the legend: a coloured square + the activity name.
+      dayLegend.insertAdjacentHTML("beforeend",
+        '<span><i style="background: var(--series-' + d[2] + ')"></i>' + d[0] + "</span>");
+    });
+
+    // ---------- Chart 3: cat senses vs human senses ----------
+    // Each item: [sense, cat number, human number, text shown for cat, text shown for human]
+    // The numbers are only used to work out bar lengths; the text is what people read.
+    const senses = [
+      ["👂 Âm thanh cao nhất nghe được", 64, 20, "64 kHz", "20 kHz"],
+      ["👃 Số thụ thể khứu giác", 200, 5, "~200 triệu", "~5 triệu"],
+      ["👁️ Góc nhìn", 200, 180, "200°", "180°"],
+      ["🌙 Lượng ánh sáng cần để nhìn (càng ít càng tốt)", 1, 6, "1×", "6×"]
+    ];
+    const sensesChart = document.getElementById("senses-chart");
+    senses.forEach(function (s) {
+      // The units are all different (kHz, millions, degrees...), so each row
+      // gets its own scale: the bigger of the two values fills the row.
+      const max = Math.max(s[1], s[2]);
+      // Divide by max to get a fraction (0 to 1), then use 75% of the row as
+      // the full length, leaving 25% empty for the value text after the bar.
+      const catW = (s[1] / max * 75) + "%";
+      const humW = (s[2] / max * 75) + "%";
+      // Build the whole row as one HTML string: a heading, then a "Mèo" bar
+      // (orange, series-2) and a "Người" bar (blue, series-1).
+      // The width is passed to CSS as the variable --w.
+      sensesChart.insertAdjacentHTML("beforeend",
+        '<div class="pair">' +
+          '<div class="pair-head">' + s[0] + "</div>" +
+          '<div class="pair-row"><span>Mèo</span><div class="track" style="--w:' + catW + '">' +
+            '<i style="--c: var(--series-2)" data-tip="Mèo: ' + s[3] + '"></i><span class="val">' + s[3] + "</span></div></div>" +
+          '<div class="pair-row"><span>Người</span><div class="track" style="--w:' + humW + '">' +
+            '<i style="--c: var(--series-1)" data-tip="Người: ' + s[4] + '"></i><span class="val">' + s[4] + "</span></div></div>" +
+        "</div>");
+    });
+
+    // ---------- Chart 4: breed table ----------
+    // Each item: [breed, lightest kg, heaviest kg, energy 1-5, grooming 1-5, short note]
+    // Each breed becomes one table row (<tr>) with 4 cells (<td>).
+    const breeds = [
+      ["Mèo ta (lông ngắn)", 3.5, 5.5, 4, 1, "Mèo lai quen thuộc. Khỏe mạnh, thông minh và dễ nuôi."],
+      ["Mèo Ba Tư", 3, 5.5, 1, 5, "Lông dài mượt, mặt tịt. Rất điềm tĩnh."],
+      ["Maine Coon", 4.5, 8.5, 3, 3, "Một \"gã khổng lồ hiền lành\" với chiếc đuôi xù."],
+      ["Mèo Xiêm", 3, 5, 5, 1, "Rất hay \"nói chuyện\" và thích được chú ý."],
+      ["Mèo Anh lông ngắn", 4, 8, 2, 2, "Mặt tròn, lông dày, tính tình dễ chịu."],
+      ["Ragdoll", 4.5, 9, 2, 3, "Mềm nhũn người ra khi được bế lên."],
+      ["Bengal", 3.5, 7, 5, 1, "Có đốm như báo và rất nhiều năng lượng."],
+      ["Sphynx (mèo không lông)", 3, 5, 4, 3, "Không có lông nên cần tắm và dễ bị lạnh."]
+    ];
+    // Turns a rating into 5 dots, e.g. dots(3) -> ●●● plus ●● in a faded colour.
+    // "●".repeat(n) repeats the dot n times. The faded ones are in a
+    // <span class="off"> which style.css colours light purple.
+    function dots(n) {
+      return "●".repeat(n) + '<span class="off">' + "●".repeat(5 - n) + "</span>";
+    }
+
+    const rows = document.getElementById("breed-rows");  // the empty <tbody> of the table
+
+    // drawBreeds(list) empties the table and draws one row per breed in "list".
+    // It is a function so we can call it again after sorting or searching.
+    function drawBreeds(list) {
+      rows.innerHTML = "";  // remove the old rows
+      if (list.length === 0) {
+        // colspan="4" makes one cell stretch across all 4 columns.
+        rows.innerHTML = '<tr><td colspan="4" class="muted">Không tìm thấy giống mèo nào 😿</td></tr>';
+        return;
+      }
+      list.forEach(drawBreedRow);
+    }
+
+    function drawBreedRow(b) {
+      // The weight scale runs from 2 kg to 10 kg, which is 8 kg wide.
+      // left  = where the bar starts, as a % of the scale
+      //         e.g. 4.5 kg -> (4.5 - 2) / 8 * 100 = 31.25%
+      // width = how long the bar is (heaviest - lightest), as a % of the scale
+      const left = (b[1] - 2) / 8 * 100;
+      const width = (b[2] - b[1]) / 8 * 100;
+      // Build the table row. The faint grid lines in the bar's track are
+      // drawn every 12.5% (= every 1 kg, because 1 / 8 = 12.5%).
+      rows.insertAdjacentHTML("beforeend",
+        "<tr>" +
+          '<td><b>' + b[0] + '</b><br><span class="small muted">' + b[5] + "</span></td>" +
+          '<td><div class="range" style="background: repeating-linear-gradient(to right, var(--grid) 0 1px, transparent 1px 12.5%)">' +
+            '<i style="--a:' + left + "%; --w:" + width + '%" data-tip="' + b[0] + ": " + b[1] + "–" + b[2] + ' kg"></i></div>' +
+            '<span class="small muted">' + b[1] + "–" + b[2] + " kg</span></td>" +
+          '<td class="dots" data-tip="Năng động ' + b[3] + '/5">' + dots(b[3]) + "</td>" +
+          '<td class="dots" data-tip="Chải lông ' + b[4] + '/5">' + dots(b[4]) + "</td>" +
+        "</tr>");
+    }
+
+
+    /* ================= Sorting and searching the breed table ================= */
+
+    // BUBBLE SORT (written by hand to show the algorithm, instead of using .sort()).
+    // How it works:
+    //   - Walk through the list comparing each pair of neighbours.
+    //   - If a pair is in the wrong order, swap them.
+    //   - After one full pass the "biggest" item has bubbled to the end.
+    //   - Repeat passes until a pass makes no swaps: then the list is sorted.
+    // comesBefore(a, b) is a function we pass in that returns true if a should
+    // be placed before b. This way one bubble sort works for every column.
+    // It returns the sorted copy and the number of comparisons it made.
+    function bubbleSort(list, comesBefore) {
+      const arr = list.slice();      // work on a copy so the original order is kept
+      let comparisons = 0;
+      let swapped = true;
+      let end = arr.length - 1;      // items after "end" are already in their final place
+      while (swapped) {              // keep going until a pass needs no swaps
+        swapped = false;
+        for (let i = 0; i < end; i++) {
+          comparisons++;
+          // If the right-hand item should come first, swap the pair.
+          if (comesBefore(arr[i + 1], arr[i])) {
+            const temp = arr[i];     // classic swap using a temporary variable
+            arr[i] = arr[i + 1];
+            arr[i + 1] = temp;
+            swapped = true;
+          }
+        }
+        end--;                       // the last item of this pass is now sorted
+      }
+      return { sorted: arr, comparisons: comparisons };
+    }
+
+    // One "comesBefore" rule for each option in the <select>.
+    // b[0] = name, b[2] = heaviest kg, b[3] = energy, b[4] = grooming.
+    const sortRules = {
+      // localeCompare compares text alphabetically, knowing Vietnamese letters.
+      name: (a, b) => a[0].localeCompare(b[0], "vi") < 0,
+      weight: (a, b) => a[2] > b[2],     // heavier first
+      energy: (a, b) => a[3] > b[3],     // more energetic first
+      grooming: (a, b) => a[4] < b[4]    // less grooming first
+    };
+
+    const searchBox = document.getElementById("breed-search");
+    const sortSelect = document.getElementById("breed-sort");
+    const sortInfo = document.getElementById("sort-info");
+
+    // Runs whenever the user types in the search box or changes the sort option.
+    function updateBreedTable() {
+      // 1. LINEAR SEARCH: check every breed one by one and keep those whose name
+      //    contains the typed text. toLowerCase() makes it ignore capital letters,
+      //    and trim() removes spaces at the start/end.
+      const text = searchBox.value.trim().toLowerCase();
+      let list = breeds.filter(b => b[0].toLowerCase().includes(text));
+
+      // 2. SORT the results (unless "Mặc định" = default order is chosen).
+      const rule = sortSelect.value;
+      if (rule !== "none") {
+        const result = bubbleSort(list, sortRules[rule]);
+        list = result.sorted;
+        // Show how much work the algorithm did, which is useful for talking about efficiency.
+        sortInfo.textContent = "Bubble sort: " + result.comparisons + " phép so sánh cho " + list.length + " giống mèo.";
+      } else {
+        sortInfo.textContent = "";
+      }
+
+      // 3. Redraw the table.
+      drawBreeds(list);
+    }
+
+    // "input" fires on every key press in the box; "change" fires when a new option is picked.
+    searchBox.addEventListener("input", updateBreedTable);
+    sortSelect.addEventListener("change", updateBreedTable);
+    drawBreeds(breeds);   // first drawing, in the default order
+
+
+    /* ================= Cat age calculator ================= */
+    // Formula (International Cat Care): 1st year = 15, 2nd year = 24,
+    // then +4 human years for every cat year after that.
+    function catToHuman(age) {
+      if (age <= 1) return age * 15;           // during the first year: 0 -> 0, 1 -> 15
+      if (age <= 2) return 15 + (age - 1) * 9; // second year adds 9 more: 2 -> 24
+      return 24 + (age - 2) * 4;               // every year after adds 4
+    }
+
+    document.getElementById("age-calc").addEventListener("click", function () {
+      const input = document.getElementById("cat-age").value;
+      const out = document.getElementById("age-result");
+      const age = Number(input);   // text -> number ("abc" becomes NaN = "Not a Number")
+
+      // VALIDATION: check the input before using it.
+      if (input === "" || isNaN(age)) {
+        out.textContent = "⚠️ Hãy nhập một con số.";
+        return;   // stop here
+      }
+      if (age < 0 || age > 30) {
+        out.textContent = "⚠️ Tuổi phải từ 0 đến 30 (mèo già nhất thế giới sống được khoảng 38 năm!).";
+        return;
+      }
+
+      // Work out the life stage with selection (if / else if / else).
+      let stage;
+      if (age < 1) stage = "mèo con 🍼";
+      else if (age <= 6) stage = "trưởng thành trẻ ⚡";
+      else if (age <= 10) stage = "trung niên 😌";
+      else stage = "mèo già 👴";
+
+      // Math.round rounds to the nearest whole number.
+      out.textContent = "Mèo " + age + " tuổi ≈ " + Math.round(catToHuman(age)) +
+                        " tuổi người. Giai đoạn: " + stage + ".";
+    });
+
+
+    /* ================= Breed quiz ================= */
+    // For each breed we measure how FAR it is from the user's answers:
+    //   distance = |energy difference| + |grooming difference| + |weight difference|
+    // (Math.abs makes a difference positive, so being too high or too low both count.)
+    // The breed with the SMALLEST distance is the best match.
+    document.getElementById("quiz-go").addEventListener("click", function () {
+      const out = document.getElementById("quiz-result");
+
+      // Find the checked radio button in each group (null if none is checked).
+      const e = document.querySelector('input[name="q-energy"]:checked');
+      const g = document.querySelector('input[name="q-groom"]:checked');
+      const s = document.querySelector('input[name="q-size"]:checked');
+
+      // VALIDATION: all three questions must be answered.
+      if (!e || !g || !s) {
+        out.textContent = "⚠️ Hãy trả lời cả 3 câu hỏi nhé.";
+        return;
+      }
+      const wantEnergy = Number(e.value);
+      const wantGroom = Number(g.value);
+      const wantSize = Number(s.value);
+
+      // Give every breed a score (distance). map() makes a new list of results.
+      const scored = breeds.map(function (b) {
+        const avgWeight = (b[1] + b[2]) / 2;   // middle of the breed's weight range
+        // For grooming, a breed needing LESS care than you can give is fine,
+        // so only count it if the breed needs MORE (Math.max(0, ...)).
+        const distance = Math.abs(b[3] - wantEnergy) +
+                         Math.max(0, b[4] - wantGroom) +
+                         Math.abs(avgWeight - wantSize);
+        return { breed: b, distance: distance };
+      });
+
+      // Find the smallest distance with a simple linear search for the minimum.
+      let best = scored[0];
+      for (let i = 1; i < scored.length; i++) {
+        if (scored[i].distance < best.distance) best = scored[i];
+      }
+
+      // A match percentage just for fun: 0 distance = 100%. Each point of
+      // distance takes away 10%, never going below 0.
+      const percent = Math.max(0, Math.round(100 - best.distance * 10));
+      const b = best.breed;
+      out.innerHTML = "🎉 Giống mèo hợp với bạn nhất: <b>" + b[0] + "</b> (" + percent + "% phù hợp)<br>" +
+                      '<span class="small">' + b[5] + " Năng động " + b[3] + "/5, chải lông " + b[4] +
+                      "/5, nặng " + b[1] + "–" + b[2] + " kg.</span>";
+    });
+  </script>
+</body>
+</html>

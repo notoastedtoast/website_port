@@ -1,143 +1,212 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- index.html — the HOME page (the first page people see).
+     Every page of the site has the same basic structure:
+       <header>  coloured banner with the title and the menu
+       <main>    the content, split into <section> panels
+       <footer>  the line at the bottom
+     All the look (colours, layout) comes from style.css. -->
+<html lang="vi">
 <head>
-  <meta charset="UTF-8">
+  <!-- <head> holds information ABOUT the page; nothing here is shown in the page itself. -->
+  <meta charset="UTF-8">  <!-- UTF-8 lets us use emojis and Vietnamese letters -->
+  <!-- Makes the page fit the width of a phone screen instead of zooming out. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Burger Cat Corner</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Burger Cat Corner | Cẩm nang về mèo</title>  <!-- text on the browser tab -->
+  <link rel="stylesheet" href="style.css">           <!-- connect the shared stylesheet -->
 </head>
 <body>
+  <!-- ===== Header: site title, tagline and menu ===== -->
   <header>
     <h1>🐱 Burger Cat Corner 🍔</h1>
-    <p class="tagline">Our little corner of the internet</p>
+    <p class="tagline">Cẩm nang thân thiện về mọi điều của loài mèo</p>
+    <!-- The menu is the same on every page. script.js highlights the current page's link. -->
     <nav>
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="work.html">Projects</a>
-      <a href="game.html">Fun Zone</a>
+      <a href="index.html">Trang chủ</a>
+      <a href="info.html">Thông tin</a>
+      <a href="archives.html">Kho lưu trữ</a>
+      <a href="game.html">Trò chơi</a>
+      <a href="about.html">Về chúng tôi</a>
     </nav>
   </header>
 
-  <main>
-    <section>
-      <h2>Hello and welcome!</h2>
-      <p>
-        This is our own little website. We put a bit of everything here: stuff about us,
-        things we have made, random things we like, and even a small game to play.
-      </p>
-      <p>
-        We are still learning how to make websites, so this place will keep changing as we learn more.
-      </p>
-      <!-- <img src="images/avatar.jpg" alt="Our profile picture" class="profile-image"> -->
+  <!-- class="wide" lets this page's content be wider than normal (see main.wide in style.css) -->
+  <main class="wide">
+    <!-- ===== Welcome panel: text on the left, photo on the right (class "hero") ===== -->
+    <section class="hero">
+      <div>
+        <h2>Chào mừng những người yêu mèo!</h2>
+        <p class="lead">
+          Mèo ngủ gần như cả ngày, "nói chuyện" bằng đuôi, và đã sống cùng con người
+          khoảng 10.000 năm. Vậy mà chúng ta vẫn chưa hiểu hết về chúng.
+        </p>
+        <p>
+          Trang web này là cẩm nang về mèo của chúng tôi: mèo sống thế nào, ăn gì, ngôn ngữ cơ thể
+          của chúng có nghĩa là gì, và cách chăm sóc một chú mèo. Ở đây còn có thư viện ảnh,
+          video về mèo và một trò chơi nhỏ.
+        </p>
+        <!-- An <a> link styled to look like a button (class "btn") -->
+        <a class="btn" href="info.html">Bắt đầu đọc →</a>
+      </div>
+      <!-- <figure> groups an image with its caption (<figcaption>).
+           The alt text describes the picture for blind users and shows if the image fails to load. -->
+      <figure>
+        <img src="images/archive/hanoi-temple.jpg" alt="Một chú mèo cuộn tròn ngủ trong đền Ngọc Sơn, Hà Nội">
+        <figcaption>Một chú mèo ngủ trưa trong đền Ngọc Sơn, Hà Nội. Ảnh: Jakub Hałun, CC BY 4.0</figcaption>
+      </figure>
     </section>
 
+    <!-- ===== Infographic: four "stat tiles" (icon + big number + label) ===== -->
     <section>
-      <h2>What's Here</h2>
-      <div class="grid cols-3">
-        <div class="card">
-          <span class="emoji">🙋</span>
-          <h3>About Us</h3>
-          <p>Who we are, what we like, and what we are learning.</p>
-          <a class="btn" href="about.html">Go to About</a>
-        </div>
+      <h2>Mèo qua những con số</h2>
+      <div class="stats">
+        <div class="stat"><span class="icon">😴</span><span class="num">12–16 giờ</span><span class="label">ngủ mỗi ngày</span></div>
+        <div class="stat"><span class="icon">🎂</span><span class="num">12–18 năm</span><span class="label">tuổi thọ thường gặp của mèo nuôi trong nhà</span></div>
+        <div class="stat"><span class="icon">👂</span><span class="num">32</span><span class="label">cơ ở mỗi tai</span></div>
+        <div class="stat"><span class="icon">🏃</span><span class="num">48 km/h</span><span class="label">tốc độ chạy tối đa</span></div>
+      </div>
+    </section>
 
+    <!-- ===== Four cards that link to the other sections of the site ===== -->
+    <section>
+      <h2>Khám phá</h2>
+      <div class="grid cols-4">  <!-- a grid with 4 columns (2 on tablets, 1 on phones) -->
         <div class="card">
-          <span class="emoji">🛠️</span>
-          <h3>Projects</h3>
-          <p>Things we have made and ideas we want to try.</p>
-          <a class="btn" href="work.html">Go to Projects</a>
+          <span class="emoji">📖</span>
+          <h3>Thông tin</h3>
+          <p>Các giai đoạn sống, ngôn ngữ cơ thể, thức ăn, giống mèo và cách chăm sóc, kèm biểu đồ.</p>
+          <a class="btn" href="info.html">Đọc</a>
         </div>
-
+        <div class="card">
+          <span class="emoji">🖼️</span>
+          <h3>Kho lưu trữ</h3>
+          <p>Ảnh và video về mèo từ khắp nơi trên thế giới.</p>
+          <a class="btn" href="archives.html">Xem</a>
+        </div>
         <div class="card">
           <span class="emoji">🎮</span>
-          <h3>Fun Zone</h3>
-          <p>Bored? Help a hungry cat catch some burgers.</p>
-          <a class="btn" href="game.html">Play a game</a>
+          <h3>Trò chơi</h3>
+          <p>Giúp chú mèo đói bắt bánh burger và né bông cải xanh.</p>
+          <a class="btn" href="game.html">Chơi</a>
+        </div>
+        <div class="card">
+          <span class="emoji">👋</span>
+          <h3>Về chúng tôi</h3>
+          <p>Ba học sinh đã làm nên trang web này.</p>
+          <a class="btn" href="about.html">Gặp nhóm</a>
         </div>
       </div>
     </section>
 
+    <!-- ===== Random fact box. The text is replaced by the JavaScript below.
+         The id="..." names let JavaScript find these exact elements. ===== -->
     <section>
-      <h2>Random Fact of the Visit</h2>
-      <p class="fact" id="random-fact">💡 Octopuses have three hearts.</p>
-      <button class="btn" id="new-fact">Another fact!</button>
+      <h2>Sự thật ngẫu nhiên về mèo</h2>
+      <p class="fact" id="random-fact">💡 Mèo kêu "meo" chủ yếu để nói chuyện với con người.</p>
+      <button class="btn" id="new-fact">Thêm một điều nữa!</button>
     </section>
   </main>
 
   <footer>
-    <p id="footer-text">Made with 💖 by the Burger Cat Corner team</p>
+    <!-- This text is swapped for a random message by the script below. -->
+    <p id="footer-text">Làm với 💖 bởi nhóm Burger Cat Corner</p>
   </footer>
 
-  <script src="script.js"></script>
+  <!-- Scripts go at the END of <body> so that all the HTML above already exists
+       when the JavaScript runs and looks for elements. -->
+  <script src="script.js"></script>  <!-- shared code: menu highlight, sparkles, tooltips -->
   <script>
+    /* ---------- Random footer message ---------- */
+
+    // An array (list) of possible messages.
     const footerOptions = [
-      "Made with 💖 by the Burger Cat Corner team",
-      "Powered by cheeseburgers 🍔",
-      "Certified cat obsessors 🐱"
+      "Làm với 💖 bởi nhóm Burger Cat Corner",
+      "Chạy bằng năng lượng burger phô mai 🍔",
+      "Hội những người mê mèo chính hiệu 🐱"
     ];
-    const footerIndex = Math.floor(Math.random() * footerOptions.length);
-    document.getElementById("footer-text").textContent = footerOptions[footerIndex];
+    // Math.random() * 3 gives a number between 0 and 2.999...; Math.floor rounds it
+    // down to 0, 1 or 2, which is a random position in the list.
+    // textContent replaces the text inside the footer paragraph.
+    document.getElementById("footer-text").textContent =
+      footerOptions[Math.floor(Math.random() * footerOptions.length)];
 
+
+    /* ---------- Random cat fact machine ----------
+       Each click shows a new fact. Every fact appears once (no repeats).
+       When all facts are used up, it shows some joke messages and then
+       switches the button off. */
+
+    // All the facts we can show.
     const facts = [
-      "Cats spend about 70% of their lives sleeping.",
-      "The first website ever made is still online at info.cern.ch.",
-      "Honey never goes bad. People have found edible honey in ancient tombs.",
-      "Octopuses have three hearts.",
-      "A group of cats is called a clowder.",
-      "Bananas are berries, but strawberries are not.",
-      "Cats can't taste sweet things.",
-      "A cat has 32 muscles in each ear.",
-      "Cats make about 100 different sounds. Dogs make about 10.",
-      "The first computer bug was a real moth stuck in a computer in 1947.",
-      "JavaScript was made in just 10 days in 1995.",
-      "The first YouTube video was uploaded in 2005 and is called \"Me at the zoo\".",
-      "About 5 billion people use the internet today.",
-      "Sharks existed before trees did.",
-      "A day on Venus is longer than a year on Venus.",
-      "Wombat poop is shaped like little cubes.",
-      "Sea otters hold hands while they sleep so they don't drift apart.",
-      "There are more possible games of chess than atoms in the observable universe.",
-      "Hot water can sometimes freeze faster than cold water.",
-      "Your brain uses about 20% of your body's energy."
-    ];
-    // What we say after every fact has been shown (7 clicks to reach the end)
-    const outOfFacts = [
-      "😮 We are out of facts!",
-      "😶 There is nothing more.",
-      "....",
-      "🙈 Seriously, that was the last one.",
-      "😐 You can stop clicking now.",
-      "😩 Okay fine... still nothing.",
-      "🫡 That's all we've got."
+      "Mèo dành khoảng 70% cuộc đời để ngủ.",
+      "Mèo trưởng thành hiếm khi kêu meo với nhau. Chúng kêu meo chủ yếu để nói chuyện với con người.",
+      "Mèo không cảm nhận được vị ngọt.",
+      "Mỗi tai mèo có 32 cơ.",
+      "Mèo phát ra khoảng 100 âm thanh khác nhau, còn chó chỉ khoảng 10.",
+      "Mèo trưởng thành có 30 chiếc răng, mèo con có 26 chiếc.",
+      "Vân mũi của mỗi chú mèo là duy nhất, giống như vân tay của người.",
+      "Khi gừ gừ, mèo rung khoảng 25 đến 150 lần mỗi giây.",
+      "Phần lớn mèo trưởng thành không tiêu hóa tốt sữa.",
+      "Mèo bước đi giống lạc đà và hươu cao cổ: hai chân phải trước, rồi đến hai chân trái.",
+      "Bộ ria của mèo rộng gần bằng thân của nó.",
+      "Mèo nghe được âm thanh cao gấp hơn ba lần so với người.",
+      "Khi mèo chớp mắt chậm với bạn, nghĩa là nó tin tưởng bạn.",
+      "Mèo chỉ đổ mồ hôi qua đệm chân.",
+      "Con người và mèo đã sống cùng nhau khoảng 10.000 năm.",
+      "Mèo có thể xoay tai 180 độ.",
+      "Mèo có thể nhảy xa gấp khoảng sáu lần chiều dài cơ thể.",
+      "Mèo con sinh ra đều có mắt xanh. Màu mắt có thể thay đổi khi chúng lớn lên.",
+      "Mèo dành tới một nửa thời gian thức để liếm lông.",
+      "Ở Việt Nam, mèo thay cho thỏ trong 12 con giáp (năm Mão / năm Mèo)."
     ];
 
+    // What we say after every fact has been shown (one message per extra click).
+    const outOfFacts = [
+      "😮 Hết sự thật rồi!",
+      "😶 Không còn gì nữa đâu.",
+      "....",
+      "🙈 Thật đấy, đó là cái cuối cùng rồi.",
+      "😐 Bạn có thể ngừng bấm được rồi.",
+      "😩 Thôi được rồi... vẫn chẳng có gì.",
+      "🫡 Chúng tôi chỉ có vậy thôi."
+    ];
+
+    // Find the fact paragraph and the button on the page using their ids.
     const factText = document.getElementById("random-fact");
     const factButton = document.getElementById("new-fact");
 
-    // Shuffle the facts so each one shows up once, in a random order
+    // Make a shuffled COPY of the facts list (slice() copies an array).
+    // This uses the Fisher–Yates shuffle: go backwards through the list and
+    // swap each item with a random item at or before it. Every order is equally likely.
     const order = facts.slice();
     for (let i = order.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [order[i], order[j]] = [order[j], order[i]];
+      const j = Math.floor(Math.random() * (i + 1));  // random position from 0 to i
+      [order[i], order[j]] = [order[j], order[i]];    // swap the two items
     }
 
+    // step counts how many times we have shown something.
     let step = 0;
 
+    // Show the next fact (or the next "out of facts" message).
     function showFact() {
       if (step < order.length) {
+        // Still have facts left: show fact number "step" from the shuffled list.
         factText.textContent = "💡 " + order[step];
       } else {
+        // All facts used. endStep is 0 for the first extra click, 1 for the next, ...
         const endStep = step - order.length;
         factText.textContent = outOfFacts[endStep];
+        // On the very last joke message, disable the button so it can't be clicked again.
         if (endStep === outOfFacts.length - 1) {
           factButton.disabled = true;
-          factButton.textContent = "No more facts 😴";
+          factButton.textContent = "Hết sự thật rồi 😴";
         }
       }
-      step++;
+      step++;  // move on for next time
     }
 
+    // Run showFact every time the button is clicked...
     factButton.addEventListener("click", showFact);
+    // ...and once now, so a random fact appears as soon as the page opens.
     showFact();
   </script>
 </body>

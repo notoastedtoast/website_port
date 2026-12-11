@@ -1,4 +1,7 @@
 <!DOCTYPE html>
+<!-- about.html — the ABOUT US page: who made the site and how.
+     This page is plain HTML: there is no page-specific JavaScript, only the
+     shared script.js (menu highlight + sparkles). All styling is in style.css. -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -8,72 +11,112 @@
 </head>
 <body>
   <header>
-    <h1>About Us</h1>
-    <p class="tagline">The people behind Burger Cat Corner</p>
+    <h1>👋 About Us</h1>
+    <p class="tagline">The three people behind Burger Cat Corner</p>
     <nav>
       <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="work.html">Projects</a>
-      <a href="game.html">Fun Zone</a>
+      <a href="info.html">Info</a>
+      <a href="archives.html">Archives</a>
+      <a href="game.html">Game</a>
+      <a href="about.html">About Us</a>
     </nav>
   </header>
 
   <main>
     <section>
-      <h2>Who We Are</h2>
+      <h2>Who we are</h2>
       <p>
-        We are <b>Burger Cat Corner</b>, a group of three students learning about web development.
-        We like making simple websites and trying to make them look better each time.
+        We are <b>Burger Cat Corner</b>, a group of three students who really love cats.
+        We made this website to share what we have learned about cats: how they live,
+        how to care for them, and lots of cute pictures.
       </p>
     </section>
 
     <section>
-      <h2>Our Team</h2>
+      <h2>Our team</h2>
+      <!-- class="grid team" = a grid with 3 equal columns, one card per person
+           (1 column on phones). Each card: a round emoji avatar, a name (<h3>)
+           and a role. Edit each card to add your own role or a line about yourself. -->
       <div class="grid team">
-        <div class="card">
-          <span class="emoji">🐱</span>
+        <div class="card member">
+          <div class="avatar">🐱</div>
           <h3>Duy Bach</h3>
+          <p class="role">Member</p>
         </div>
-        <div class="card">
-          <span class="emoji">🎮</span>
+        <div class="card member">
+          <div class="avatar">🎮</div>
           <h3>Son Nam</h3>
+          <p class="role">Member</p>
         </div>
-        <div class="card">
-          <span class="emoji">🍔</span>
+        <div class="card member">
+          <div class="avatar">🍔</div>
           <h3>Tien Huy</h3>
+          <p class="role">Member</p>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>What We Are Learning</h2>
+      <h2>Why cats?</h2>
+      <p>
+        Cats are funny, mysterious, and everywhere. In Vietnam, the cat even has its own year
+        in the 12-animal zodiac. Many people keep cats but don't understand what their cat is
+        trying to say, so we wanted to make a simple guide that anyone can read.
+      </p>
+    </section>
+
+    <section>
+      <h2>How we made this website</h2>
       <ul>
-        <li>HTML for making the page structure</li>
-        <li>CSS for colors, spacing, and layout</li>
-        <li>How to make pages work on phones and computers</li>
-        <li>Basic JavaScript (we used it to make a game!)</li>
+        <li>HTML for the structure of each page</li>
+        <li>CSS for colours, layout and the infographics</li>
+        <li>JavaScript for the charts, photo gallery, random facts and the game</li>
+        <li>Free photos and videos from Wikimedia Commons (see the credits on the <a href="archives.html">Archives</a> page)</li>
       </ul>
     </section>
 
     <section>
-      <h2>Things We Like</h2>
+      <h2>📁 Website folder structure</h2>
+      <!-- <pre> keeps the spaces and line breaks exactly as typed, which is
+           perfect for drawing a folder tree. -->
+<pre class="files">website_port/
+├── index.html        Home page
+├── info.html         Info (care guide, charts, quiz)
+├── archives.html     Archives (photos, videos, copyright)
+├── game.html         Burger Cat game + leaderboard
+├── about.html        About Us (this page)
+├── style.css         Shared styling for every page
+├── script.js         Shared JavaScript (menu, tooltips, text size)
+├── images/archive/   9 cat photos
+└── videos/           4 cat videos</pre>
+
+      <h3 style="margin-top: 18px">💡 Computer science ideas used in this website</h3>
+      <ul>
+        <li><b>Bubble sort</b> and <b>linear search</b>: the cat breeds table on the Info page</li>
+        <li><b>Input validation</b> and <b>selection (if/else)</b>: the cat age calculator</li>
+        <li><b>Records and fields</b>, stored with <b>localStorage</b> and <b>JSON</b>: the game leaderboard</li>
+        <li><b>Game loop</b> and <b>collision detection</b>: the Burger Cat game</li>
+        <li><b>Random shuffle (Fisher–Yates)</b>: the random facts on the Home page</li>
+        <li><b>Responsive design</b> and <b>accessibility</b>: the phone layout and the text-size buttons</li>
+        <li><b>Copyright and licences</b>: the Creative Commons photos in the Archives</li>
+      </ul>
+    </section>
+
+    <!-- "chips" = a row of small rounded labels that wrap onto new lines if needed -->
+    <section>
+      <h2>Things we like</h2>
       <div class="chips">
         <span class="chip">🐱 Cats (a lot)</span>
         <span class="chip">🍔 Cheeseburgers</span>
         <span class="chip">🎮 Games</span>
-        <span class="chip">💻 Making things on the computer</span>
+        <span class="chip">💻 Making websites</span>
       </div>
     </section>
-
-    <section>
-      <h2>Goals</h2>
-      <p>
-        We want to keep adding more things to this website: better projects, more games,
-        and anything else we find fun. We also want to learn how to make websites that are
-        useful and easy to understand.
-      </p>
-    </section>
   </main>
+
+  <footer>
+    <p>Made with 💖 by the Burger Cat Corner team</p>
+  </footer>
 
   <script src="script.js"></script>
 </body>

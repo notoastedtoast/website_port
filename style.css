@@ -1,124 +1,164 @@
-/* ===== Burger Cat Corner – shared style ===== */
+/* =====================================================================
+   style.css — the ONE stylesheet shared by every page of the site
+   Every HTML page links to it with <link rel="stylesheet" href="style.css">,
+   so all pages get the same colours, fonts and layout.
+
+   How CSS works in one sentence:  selector { property: value; }
+   - the SELECTOR picks which HTML elements to style (e.g. "nav a" = links inside the menu)
+   - each PROPERTY/VALUE pair changes one thing about how they look.
+   If two rules set the same property, the one that comes LATER in the file
+   wins (when they are equally specific). That is why the mobile rules
+   (@media) are placed after the normal rules.
+   ===================================================================== */
+
+/* Load the "Baloo 2" font from Google Fonts in three weights
+   (500 = normal, 700 = bold, 800 = extra bold). */
 @import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap");
 
+/* :root means the whole page. Here we define CSS VARIABLES (names starting with --).
+   We write each colour once here and then use it everywhere with var(--name).
+   To change the theme colour of the whole site you only edit this one place. */
 :root {
   --pink: #ff4fa3;
   --purple: #8b5cf6;
   --blue: #3b82f6;
   --cyan: #22d3ee;
   --yellow: #ffd23f;
-  --text: #2a1f3d;
-  --muted: #6b5f80;
-  --card: rgba(255, 255, 255, 0.82);
-  --glow: 0 10px 30px rgba(139, 92, 246, 0.25);
+  --text: #2a1f3d;                      /* main text colour (very dark purple) */
+  --muted: #6b5f80;                     /* softer grey-purple for less important text */
+  --card: rgba(255, 255, 255, 0.82);    /* white that is 82% solid (slightly see-through) */
+  --glow: 0 10px 30px rgba(139, 92, 246, 0.25); /* a reusable soft purple shadow */
 }
 
+/* "*" selects EVERY element. border-box means width/height include the padding
+   and border, which makes sizes much easier to predict. */
 * { box-sizing: border-box; }
 
+/* The <body> is the whole visible page. */
 body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: "Baloo 2", "Comic Sans MS", cursive, sans-serif;
-  font-size: 1.08rem;
+  margin: 0;                      /* remove the browser's default white edge */
+  min-height: 100vh;              /* at least as tall as the screen (vh = % of viewport height) */
+  font-family: "Baloo 2", "Comic Sans MS", cursive, sans-serif; /* back-up fonts if Baloo 2 fails to load */
+  font-size: 1.08rem;             /* rem = relative to the browser's default size (usually 16px) */
   color: var(--text);
+  /* A soft 4-colour gradient. It is made 3x bigger than the page and then slowly
+     moved by the "bg-shift" animation, so the colours drift. */
   background: linear-gradient(120deg, #ffe3f3, #e6e0ff, #d9f4ff, #fff4d6);
   background-size: 300% 300%;
   animation: bg-shift 18s ease infinite;
-  overflow-x: hidden;
+  overflow-x: hidden;             /* never allow sideways scrolling */
 }
 
+/* @keyframes defines an animation: what it looks like at each % of its time.
+   Here the background slides from the left side (0%) to the right (50%) and back (100%). */
 @keyframes bg-shift {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
 }
 
-/* soft floating blobs behind everything */
+/* Two blurry coloured circles that float behind the page for decoration.
+   ::before and ::after are "pseudo-elements": extra boxes CSS can draw
+   without adding anything to the HTML. */
 body::before,
 body::after {
-  content: "";
-  position: fixed;
-  z-index: -1;
+  content: "";            /* pseudo-elements only appear if they have content (empty is fine) */
+  position: fixed;        /* stays in place when you scroll */
+  z-index: -1;            /* behind everything else */
   width: 420px;
   height: 420px;
-  border-radius: 50%;
-  filter: blur(80px);
+  border-radius: 50%;     /* 50% rounding turns a square into a circle */
+  filter: blur(80px);     /* very blurry so it looks like a glow */
   opacity: 0.45;
   animation: float 14s ease-in-out infinite;
 }
-body::before { background: var(--pink); top: -120px; left: -120px; }
-body::after { background: var(--cyan); bottom: -140px; right: -120px; animation-delay: -7s; }
+body::before { background: var(--pink); top: -120px; left: -120px; }          /* top-left pink blob */
+body::after { background: var(--cyan); bottom: -140px; right: -120px; animation-delay: -7s; } /* bottom-right blue blob, half a cycle out of step */
 
+/* Moves the blobs a little and makes them grow, then back again. */
 @keyframes float {
   0%, 100% { transform: translate(0, 0) scale(1); }
   50% { transform: translate(60px, 40px) scale(1.15); }
 }
 
-/* ===== Header ===== */
+
+/* ===== Header (the coloured banner at the top of every page) ===== */
 header {
   position: relative;
-  padding: 34px 18px 26px;
+  padding: 34px 18px 26px;   /* top, left/right, bottom space inside the banner */
   text-align: center;
   color: white;
   background: linear-gradient(135deg, var(--pink), var(--purple) 50%, var(--blue));
   background-size: 200% 200%;
-  animation: bg-shift 10s ease infinite;
+  animation: bg-shift 10s ease infinite;   /* re-uses the same sliding animation as the body */
   box-shadow: 0 8px 30px rgba(139, 92, 246, 0.35);
-  border-radius: 0 0 32px 32px;
+  border-radius: 0 0 32px 32px;            /* only round the two bottom corners */
 }
 
 header h1 {
   margin: 0;
+  /* clamp(min, preferred, max): the size follows the screen width (5vw)
+     but never goes below 2rem or above 3.2rem. */
   font-size: clamp(2rem, 5vw, 3.2rem);
   font-weight: 800;
   letter-spacing: 0.5px;
-  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.15), 0 0 24px rgba(255, 255, 255, 0.6);
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.15), 0 0 24px rgba(255, 255, 255, 0.6); /* a hard shadow plus a white glow */
 }
 
-header .tagline {
+header .tagline {          /* the small line of text under the title */
   margin: 4px 0 0;
   opacity: 0.92;
   font-weight: 500;
 }
 
+/* The menu. "display: flex" lines the links up in a row;
+   flex-wrap lets them drop to a second line on narrow screens. */
 nav {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
+  justify-content: center;   /* centre the row */
+  gap: 10px;                 /* space between links */
   margin-top: 18px;
 }
 
+/* Each menu link is styled as a see-through "pill" button. */
 nav a {
   padding: 6px 16px;
   color: white;
   font-weight: 700;
-  text-decoration: none;
-  border-radius: 999px;
+  text-decoration: none;               /* remove the underline */
+  border-radius: 999px;                /* huge rounding = pill shape */
   background: rgba(255, 255, 255, 0.16);
   border: 1px solid rgba(255, 255, 255, 0.35);
-  backdrop-filter: blur(6px);
-  transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+  backdrop-filter: blur(6px);          /* blurs what is behind it (frosted glass effect) */
+  transition: transform 0.2s, background 0.2s, box-shadow 0.2s; /* animate these changes smoothly on hover */
 }
 
+/* :hover = while the mouse is over the link: lift it up 3px and brighten it. */
 nav a:hover {
   transform: translateY(-3px);
   background: rgba(255, 255, 255, 0.3);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
 }
 
+/* The link for the current page. script.js adds the "active" class to it. */
 nav a.active {
   color: var(--purple);
   background: white;
   box-shadow: 0 0 18px rgba(255, 255, 255, 0.8);
 }
 
-/* ===== Layout ===== */
+
+/* ===== Page layout ===== */
+
+/* <main> holds the page content. max-width stops lines getting too long on
+   big screens, and "margin: auto" on left/right centres it. */
 main {
   max-width: 880px;
   margin: 34px auto;
   padding: 0 16px;
 }
 
+/* Every <section> is a white rounded "panel". */
 section {
   margin-bottom: 24px;
   padding: 24px 26px;
@@ -127,43 +167,52 @@ section {
   border-radius: 24px;
   box-shadow: var(--glow);
   backdrop-filter: blur(10px);
-  animation: pop-in 0.6s ease both;
+  animation: pop-in 0.6s ease both;   /* panels slide up and fade in when the page loads */
 }
 
+/* Delay the 2nd, 3rd and 4th panels a little so they appear one after another. */
 section:nth-of-type(2) { animation-delay: 0.1s; }
 section:nth-of-type(3) { animation-delay: 0.2s; }
 section:nth-of-type(4) { animation-delay: 0.3s; }
 
 @keyframes pop-in {
-  from { opacity: 0; transform: translateY(24px) scale(0.98); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }  /* start invisible and 24px lower */
+  to { opacity: 1; transform: none; }                             /* end fully visible in place */
 }
 
 h1, h2, h3 { margin-top: 0; line-height: 1.2; }
 
+/* Section headings get gradient-coloured text. Trick: give the heading a
+   gradient BACKGROUND, clip the background to the shape of the letters,
+   then make the text colour transparent so the gradient shows through. */
 h2 {
   display: inline-block;
   font-size: 1.7rem;
   background: linear-gradient(90deg, var(--pink), var(--purple), var(--blue));
-  -webkit-background-clip: text;
+  -webkit-background-clip: text;   /* older Safari/Chrome need the -webkit- version */
   background-clip: text;
   color: transparent;
 }
 
-p, li { line-height: 1.6; }
-ul { padding-left: 0; list-style: none; }
+p, li { line-height: 1.6; }            /* extra space between lines makes reading easier */
+ul { padding-left: 0; list-style: none; }   /* remove the normal bullet points... */
 li { position: relative; padding-left: 30px; margin-bottom: 6px; }
-li::before { content: "✨"; position: absolute; left: 0; }
+li::before { content: "✨"; position: absolute; left: 0; }  /* ...and use a ✨ emoji as the bullet instead */
 
 a { color: var(--purple); font-weight: 700; }
 
-/* ===== Cards / grids ===== */
+
+/* ===== Cards and grids ===== */
+
+/* .grid puts its children into columns. "repeat(2, 1fr)" = 2 equal columns
+   (fr = "fraction" of the free space). */
 .grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
 }
 
+/* A .card is a small white box inside a section. */
 .card {
   padding: 18px;
   border-radius: 18px;
@@ -172,6 +221,7 @@ a { color: var(--purple); font-weight: 700; }
   transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
 }
 
+/* On hover a card lifts up, tilts slightly and gets a pink border. */
 .card:hover {
   transform: translateY(-6px) rotate(-0.6deg);
   border-color: var(--pink);
@@ -180,8 +230,9 @@ a { color: var(--purple); font-weight: 700; }
 
 .card h3 { margin-bottom: 6px; font-size: 1.3rem; }
 .card .emoji { font-size: 2rem; display: inline-block; transition: transform 0.3s; }
-.card:hover .emoji { transform: scale(1.25) rotate(-10deg); }
+.card:hover .emoji { transform: scale(1.25) rotate(-10deg); }  /* the emoji wiggles bigger when the card is hovered */
 
+/* .btn = the pink-to-purple pill buttons. Works on both <a> links and <button>s. */
 .btn {
   display: inline-block;
   padding: 8px 18px;
@@ -189,10 +240,10 @@ a { color: var(--purple); font-weight: 700; }
   text-decoration: none;
   border: none;
   border-radius: 999px;
-  font-family: inherit;
+  font-family: inherit;    /* buttons don't use the page font by default, so copy it from the parent */
   font-size: 1rem;
   font-weight: 800;
-  cursor: pointer;
+  cursor: pointer;         /* show the "hand" mouse pointer */
   background: linear-gradient(135deg, var(--pink), var(--purple));
   box-shadow: 0 6px 16px rgba(255, 79, 163, 0.35);
   transition: transform 0.2s, box-shadow 0.2s;
@@ -203,6 +254,7 @@ a { color: var(--purple); font-weight: 700; }
   box-shadow: 0 10px 24px rgba(255, 79, 163, 0.5);
 }
 
+/* A disabled button (e.g. "No more facts") is faded and doesn't react. */
 .btn:disabled {
   cursor: default;
   opacity: 0.5;
@@ -210,6 +262,8 @@ a { color: var(--purple); font-weight: 700; }
   box-shadow: none;
 }
 
+/* Round profile picture with a bobbing animation.
+   (Not used on any page at the moment; kept for later.) */
 .profile-image {
   display: block;
   width: 96px;
@@ -226,6 +280,7 @@ a { color: var(--purple); font-weight: 700; }
   50% { transform: translateY(-8px); }
 }
 
+/* The yellow dashed box for the random cat fact on the Home page. */
 .fact {
   padding: 16px 18px;
   border-radius: 16px;
@@ -234,6 +289,8 @@ a { color: var(--purple); font-weight: 700; }
   font-size: 1.15rem;
 }
 
+/* .chips = a row of small rounded labels (used on About Us and the guide's
+   "jump to" menu). */
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .chip {
   padding: 6px 14px;
@@ -245,7 +302,8 @@ a { color: var(--purple); font-weight: 700; }
 }
 .chip:hover { transform: scale(1.08) rotate(2deg); }
 
-/* ===== Footer ===== */
+
+/* ===== Footer (the line of text at the very bottom) ===== */
 footer {
   padding: 22px;
   color: var(--muted);
@@ -253,32 +311,548 @@ footer {
   font-weight: 700;
 }
 
-/* ===== Cursor sparkles (script.js) ===== */
+
+/* ===== Mouse sparkles (the <span>s are created by script.js) ===== */
 .sparkle {
-  position: fixed;
-  pointer-events: none;
-  z-index: 9999;
+  position: fixed;          /* positioned relative to the window, using the mouse x/y */
+  pointer-events: none;     /* clicks go "through" it so it never blocks buttons */
+  z-index: 9999;            /* on top of everything */
   font-size: 14px;
-  animation: sparkle-fade 0.9s ease-out forwards;
+  animation: sparkle-fade 0.9s ease-out forwards;  /* "forwards" = stay at the last frame (invisible) */
 }
 
+/* The sparkle falls 24px, shrinks, spins and fades out. */
 @keyframes sparkle-fade {
   to { opacity: 0; transform: translateY(24px) scale(0.3) rotate(120deg); }
 }
 
+/* About Us: three member cards side by side, centred. */
 .team { grid-template-columns: repeat(3, 1fr); text-align: center; }
 .team h3 { margin: 6px 0 0; }
 
+/* @media rules only apply when the condition is true.
+   max-width: 650px = phone-sized screens: change grids to ONE column. */
 @media (max-width: 650px) {
   .grid { grid-template-columns: 1fr; }
   section { padding: 20px; }
 }
 
+/* Accessibility: if the user has asked their computer for less motion,
+   switch off every animation and transition on the site. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
+/* A 3-column version of .grid (used on Home and the care checklist). */
 .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 650px) {
   .grid.cols-3 { grid-template-columns: 1fr; }
+}
+
+
+/* =====================================================================
+   Cat guide additions (used mostly by info.html and archives.html)
+   ===================================================================== */
+
+/* Pages with lots of content (class="wide" on <main>) are allowed to be wider. */
+main.wide { max-width: 1040px; }
+
+/* Chart colours. These five colours were chosen and checked so that they
+   are easy to tell apart, including for people with colour blindness.
+   series-1 to series-5 are used in order for the chart categories. */
+:root {
+  --series-1: #257de0; /* blue   */
+  --series-2: #f47230; /* orange */
+  --series-3: #00b894; /* aqua   */
+  --series-4: #f2a600; /* yellow */
+  --series-5: #ee7fac; /* magenta*/
+  --good: #008a17;     /* green text for "safe/happy" tags */
+  --bad: #d03b3b;      /* red text for "danger/scared" tags */
+  --grid: #ece6f5;     /* light colour for chart grid lines */
+}
+
+/* Small helper classes that can be added to any element. */
+.lead { font-size: 1.15rem; color: var(--muted); }  /* bigger intro paragraph */
+.muted { color: var(--muted); }                      /* grey text */
+.small { font-size: 0.9rem; }                        /* smaller text */
+
+/* .hero = text on the left, photo on the right (2 columns). */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;   /* the text column is slightly wider */
+  gap: 22px;
+  align-items: center;                /* centre both columns vertically */
+}
+.hero img, .photo {
+  width: 100%;
+  border-radius: 20px;
+  border: 4px solid white;
+  box-shadow: 0 0 0 3px var(--pink), var(--glow); /* first shadow with no blur = a pink outline */
+  object-fit: cover;                  /* crop the photo to fill the box without stretching it */
+}
+.hero img { aspect-ratio: 4 / 3; }    /* force a 4:3 shape */
+figure { margin: 0; }
+figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }  /* photo credit under each picture */
+
+/* The "jump to a part of the guide" links. */
+.toc { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc a { text-decoration: none; }
+
+/* Stat tiles: a grid of boxes with an icon, a big number and a label. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.stat {
+  padding: 14px;
+  border-radius: 18px;
+  background: white;
+  border: 2px solid #f1e9ff;
+  text-align: center;
+}
+.stat .icon { font-size: 1.8rem; }
+.stat .num {               /* the big number */
+  display: block;          /* on its own line */
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text);
+}
+.stat .label { font-size: 0.92rem; color: var(--muted); line-height: 1.3; }
+
+/* A white box that holds one chart, with its title, legend and note. */
+.chart {
+  margin-top: 10px;
+  padding: 16px;
+  background: white;
+  border-radius: 18px;
+  border: 2px solid #f1e9ff;
+}
+.chart-title { margin: 0 0 2px; font-size: 1.15rem; font-weight: 800; }
+.chart-note { margin: 8px 0 0; font-size: 0.85rem; color: var(--muted); }  /* explains the data source / caveats */
+/* The legend: coloured squares (<i>) with a name next to each. */
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 6px 0 10px; font-size: 0.92rem; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+/* ----- Chart 1: vertical bar chart (cat age vs human age) -----
+   The bars are plain <div>s. JavaScript in info.html sets two variables on
+   each bar: --h (its height in %) and --c (its colour). */
+.vbars {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);  /* 10 bars = 10 equal columns */
+  align-items: end;                        /* bars stand on the bottom line */
+  gap: 8px;
+  height: 230px;
+  padding-top: 22px;                       /* room above the tallest bar for its number */
+  border-bottom: 1px solid #cfc6dd;        /* the baseline (x-axis) */
+  /* Horizontal grid lines every 25% of the height, drawn with a repeating gradient:
+     transparent for most of each 25% step, then a 1px line of --grid colour. */
+  background: repeating-linear-gradient(to top, transparent 0, transparent calc(25% - 1px), var(--grid) calc(25% - 1px), var(--grid) 25%);
+}
+.vbar {
+  position: relative;
+  height: var(--h);                /* e.g. 56% tall for 56 human years */
+  border-radius: 4px 4px 0 0;      /* round only the top corners */
+  background: var(--c);
+  cursor: default;
+  transition: filter 0.15s;
+}
+/* Any chart part brightens when hovered, to show which one the tooltip is about. */
+.vbar:hover, .hbar-seg:hover, .pair i:hover { filter: brightness(1.12) saturate(1.1); }
+/* The number on top of each bar: placed just above the bar (bottom: 100%)
+   and centred (left 50% then shift back by half its own width). */
+.vbar b {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.85rem;
+  color: var(--text);
+  white-space: nowrap;
+}
+/* The cat-age labels under the bars, using the same 10 columns so they line up. */
+.vaxis {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 8px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* ----- Chart 2: one long bar split into parts (a cat's 24 hours) ----- */
+.daybar {
+  display: flex;
+  gap: 2px;              /* thin white gap between parts */
+  height: 54px;
+  border-radius: 8px;
+  overflow: hidden;      /* cut off the corners of the parts so the whole bar is rounded */
+}
+.hbar-seg {
+  /* flex: grow shrink basis. --v is the number of hours, so a 15-hour part
+     grows 15 times as much as a 1-hour part: the widths match the data. */
+  flex: var(--v) 0 0;
+  background: var(--c);
+  display: flex;
+  align-items: center;
+  justify-content: center;   /* centre the "15 h" label inside the part */
+  color: #1b1530;
+  font-weight: 800;
+  font-size: 0.9rem;
+  min-width: 0;
+  cursor: default;
+}
+.dayscale {                  /* the 0h ... 24h labels under the bar, spread evenly */
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* ----- Chart 3: cat vs human bars (senses) ----- */
+.pairs { display: grid; gap: 14px; }
+.pair-head { display: flex; justify-content: space-between; font-weight: 700; }
+.pair-row {                  /* one row = "Cat" label + its bar */
+  display: grid;
+  grid-template-columns: 62px 1fr;   /* fixed-width label column, the bar gets the rest */
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+.pair-row .track { position: relative; height: 16px; }
+.pair i {                    /* the bar itself; its width --w is set by JavaScript */
+  display: block;
+  height: 100%;
+  width: var(--w);
+  background: var(--c);
+  border-radius: 0 4px 4px 0;   /* rounded at the data end only */
+  cursor: default;
+}
+/* The value text sits just after the end of the bar. */
+.pair-row .val { position: absolute; top: -2px; left: calc(var(--w) + 6px); white-space: nowrap; font-weight: 700; }
+
+/* ----- Chart 4: the breed table ----- */
+.table-wrap { overflow-x: auto; }   /* if the table is too wide (phones), it scrolls sideways inside its box */
+table.breeds { width: 100%; border-collapse: collapse; font-size: 0.95rem; } /* collapse = single lines between cells */
+.breeds th, .breeds td { padding: 8px 6px; text-align: left; border-bottom: 1px solid var(--grid); vertical-align: middle; }
+.breeds th { font-size: 0.85rem; color: var(--muted); }
+/* .range = the track for a weight bar, with faint vertical grid lines. */
+.range { position: relative; height: 12px; min-width: 150px; background: repeating-linear-gradient(to right, var(--grid) 0 1px, transparent 1px 10%); }
+/* The purple weight bar: starts at --a (min weight) and is --w wide (max - min). */
+.range i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--a);
+  width: var(--w);
+  border-radius: 4px;
+  background: var(--purple);
+}
+/* Rating dots ●●●○○: pink for filled, very light purple for empty ones. */
+.dots { letter-spacing: 2px; color: var(--pink); white-space: nowrap; font-size: 1rem; font-family: Arial, sans-serif; } /* Baloo 2 draws ● very small, so use Arial for the dots */
+.dots .off { color: #e5dcf3; }
+
+/* ----- Body language cards and coloured tags ----- */
+.grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.card .big { font-size: 2.4rem; line-height: 1; }    /* the big emoji at the top of each card */
+.card p { margin: 6px 0 0; }
+.tag { display: inline-block; padding: 1px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; }
+.tag.ok { background: #e3f6e6; color: var(--good); }   /* green = good/happy */
+.tag.no { background: #fde6e6; color: var(--bad); }    /* red = scared/danger */
+.tag.meh { background: #fff3d1; color: #8a5a00; }      /* yellow = careful */
+
+/* ----- Food section: two cards side by side (safe / dangerous) ----- */
+.food-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.food-cols ul li::before { content: none; }   /* no ✨ bullets here, the emojis are already in the text */
+.food-cols li { padding-left: 0; }
+.food-cols .card { border-width: 3px; }
+.food-cols .safe { border-color: #bfe8c6; }    /* green border */
+.food-cols .danger { border-color: #f6c3c3; }  /* red border */
+
+/* ----- Life stage timeline: 4 cards, each with a coloured top border ----- */
+.timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; counter-reset: stage; }
+.timeline .card { border-top: 6px solid var(--c); }  /* --c is set in the HTML to match the chart colours */
+
+/* Care checklist: use a ticked box as the bullet. */
+.checklist li::before { content: "☑️"; }
+
+/* ----- The hover tooltip (created by script.js) ----- */
+#tip {
+  position: fixed;
+  z-index: 10000;
+  pointer-events: none;     /* never blocks the mouse */
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #2a1f3d;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 600;
+  max-width: 240px;
+  opacity: 0;               /* hidden until it gets the class "show" */
+  transform: translateY(4px);
+  transition: opacity 0.12s, transform 0.12s;  /* fades and slides in */
+}
+#tip.show { opacity: 1; transform: none; }
+
+
+/* ===== Archives page ===== */
+
+/* The filter buttons above the gallery (All / Sleepy / Kittens ...). */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.filters button {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 2px solid #e7dcfb;
+  background: white;
+  color: var(--text);
+  cursor: pointer;
+}
+.filters button.on { background: var(--purple); color: white; border-color: var(--purple); } /* the selected filter */
+
+/* Photo gallery grid. auto-fill + minmax(220px, 1fr) means: fit as many
+   columns as possible, each at least 220px wide. So the number of columns
+   changes by itself with the screen size, without any @media rules. */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+/* Each photo is inside a <button> so it can be clicked or opened with the
+   keyboard. These lines remove the normal button look. */
+.gallery button.thumb {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: zoom-in;          /* magnifying-glass mouse pointer */
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+.gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;      /* all thumbnails the same shape... */
+  object-fit: cover;        /* ...by cropping, not stretching */
+  border-radius: 16px;
+  border: 3px solid white;
+  box-shadow: var(--glow);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.gallery button.thumb:hover img { transform: translateY(-4px) rotate(-0.6deg); box-shadow: 0 14px 30px rgba(255, 79, 163, 0.3); }
+.gallery .cap { display: block; font-weight: 700; margin-top: 6px; line-height: 1.3; }  /* photo title */
+
+/* Video grid: same auto-fill idea as the gallery, with wider columns. */
+.videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.videos video {
+  width: 100%;
+  max-height: 360px;          /* tall (phone) videos don't get too big */
+  background: #1b1530;        /* dark bars around videos that don't fill the box */
+  border-radius: 16px;
+  border: 3px solid white;
+  box-shadow: var(--glow);
+}
+
+/* Lightbox = the dark full-screen photo viewer. Hidden (display: none)
+   until JavaScript adds the class "open". */
+.lightbox {
+  position: fixed;
+  inset: 0;                   /* short for top/right/bottom/left = 0: cover the whole window */
+  z-index: 9000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;     /* photo, caption and buttons stacked vertically */
+  gap: 10px;
+  padding: 20px;
+  background: rgba(27, 21, 48, 0.88);  /* dark see-through background */
+}
+.lightbox.open { display: flex; }
+/* min(92vw, 960px) = whichever is smaller: 92% of the window width or 960px. */
+.lightbox img { max-width: min(92vw, 960px); max-height: 78vh; border-radius: 16px; border: 4px solid white; }
+.lightbox p { color: white; margin: 0; text-align: center; }
+.lightbox .row { display: flex; gap: 10px; }
+
+/* Photo credits list. */
+.credits { font-size: 0.85rem; color: var(--muted); }
+.credits li { margin-bottom: 2px; }
+.credits li::before { content: "📷"; }
+
+
+/* ===== About Us: member cards ===== */
+.member .avatar {            /* the round emoji "profile picture" */
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 8px;        /* auto left/right = centred */
+  border-radius: 50%;
+  display: grid;
+  place-items: center;       /* centre the emoji inside the circle */
+  font-size: 2.6rem;
+  background: linear-gradient(135deg, #ffe3f3, #e6e0ff);
+  border: 3px solid white;
+  box-shadow: 0 0 0 3px var(--pink);
+}
+.member .role { font-weight: 700; color: var(--purple); margin: 0; }
+
+
+/* ===== Responsive design: make the layout fit smaller screens ===== */
+
+/* Tablets and small laptops (800px wide or less): 4 columns become 2,
+   and text + photo are stacked instead of side by side. */
+@media (max-width: 800px) {
+  .stats, .grid.cols-4, .timeline { grid-template-columns: repeat(2, 1fr); }
+  .hero { grid-template-columns: 1fr; }
+}
+/* Phones (650px or less). */
+@media (max-width: 650px) {
+  .food-cols, .team { grid-template-columns: 1fr; }
+  .vbar b { font-size: 0.7rem; }          /* smaller numbers on the age bars */
+  .vbars, .vaxis { gap: 4px; }
+  .hbar-seg span { display: none; }       /* hide "3 h" labels that no longer fit (the legend and tooltip still show them) */
+}
+
+/* Grid columns normally refuse to get narrower than their content, which can
+   push the page wider than a phone screen. min-width: 0 lets them shrink. */
+.hero > *, .grid > *, .stats > *, .timeline > *, .food-cols > * { min-width: 0; }
+.stat .num { overflow-wrap: anywhere; }   /* allow long numbers to break onto two lines if needed */
+@media (max-width: 650px) {
+  main { padding: 0 10px; }
+  section { padding: 16px; }
+  .stat .num { font-size: 1.35rem; }
+}
+
+/* The breeds section: table on the left (2 parts), photo on the right (1 part). */
+.hero.breeds-layout { grid-template-columns: 2fr 1fr; align-items: start; }
+table.breeds { min-width: 460px; }        /* below this the table scrolls instead of squashing */
+@media (max-width: 800px) {
+  .hero.breeds-layout { grid-template-columns: 1fr; }   /* stack table and photo on small screens */
+  .hero.breeds-layout figure { max-width: 320px; }
+}
+
+
+/* ===== Interactive tools: age calculator, breed search/sort, quiz, leaderboard ===== */
+
+/* A light box that holds a small tool. */
+.tool {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 18px;
+  background: white;
+  border: 2px dashed #e7dcfb;   /* dashed border = "you can interact with this" */
+}
+.tool h3 { margin-bottom: 8px; }
+
+/* A row of label + input + button that wraps on small screens. */
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+/* Text boxes, number boxes and drop-down menus all share one look. */
+input[type="text"],
+input[type="number"],
+select {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 6px 12px;
+  border-radius: 12px;
+  border: 2px solid #e7dcfb;
+  background: white;
+  color: var(--text);
+  min-width: 0;
+}
+input[type="number"] { width: 110px; }
+/* :focus = the box the user is typing in. A clear outline helps keyboard users. */
+input:focus, select:focus { outline: 3px solid var(--pink); outline-offset: 1px; }
+
+/* Quiz questions: <fieldset> groups the radio buttons of one question,
+   <legend> is the question text. */
+fieldset {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 2px solid #f1e9ff;
+  border-radius: 14px;
+}
+legend { font-weight: 800; padding: 0 6px; }
+fieldset label { display: block; padding: 3px 0; cursor: pointer; }
+input[type="radio"] { accent-color: var(--purple); }  /* colour the radio dot */
+
+/* Where tools show their answer. Empty results take no space. */
+.result {
+  margin: 10px 0 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.result:empty { display: none; }
+
+/* Game leaderboard: a numbered list (<ol>) with the name left and score right. */
+.leaderboard { padding-left: 0; list-style: none; counter-reset: rank; margin: 8px 0 0; }
+.leaderboard li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 12px 6px 44px;
+  margin-bottom: 6px;
+  border-radius: 12px;
+  background: white;
+  border: 2px solid #f1e9ff;
+  counter-increment: rank;          /* CSS counts the items for us: 1, 2, 3... */
+}
+.leaderboard li::before {
+  content: counter(rank) ".";       /* show the counter number instead of ✨ */
+  left: 16px;
+  top: 6px;
+  font-weight: 800;
+  color: var(--purple);
+}
+.leaderboard li:first-child { border-color: var(--yellow); background: #fffbea; } /* 1st place is gold */
+
+/* "How this site works" steps and file tree (About Us page). */
+.steps { counter-reset: step; list-style: none; padding-left: 0; }  /* hide the browser's own "1." numbers, we draw our own */
+.steps li { counter-increment: step; padding-left: 38px; }
+.steps li::before {
+  content: counter(step);           /* numbered circles instead of ✨ */
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--purple);
+  color: white;
+  font-weight: 800;
+  font-size: 0.9rem;
+  display: grid;
+  place-items: center;
+  top: 2px;
+}
+pre.files {
+  margin: 0;
+  padding: 14px;
+  border-radius: 14px;
+  background: #2a1f3d;
+  color: #f4efff;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  overflow-x: auto;                 /* long lines scroll instead of breaking the layout */
+}
+
+/* ===== Text size button (created by script.js on every page) ===== */
+#text-size {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 8000;
+  padding: 10px 14px;
+  font-size: 1rem;
 }
