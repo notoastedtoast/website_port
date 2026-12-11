@@ -2,38 +2,38 @@
 <!-- about.html — the ABOUT US page: who made the site and how.
      This page is plain HTML: there is no page-specific JavaScript, only the
      shared script.js (menu highlight + sparkles). All styling is in style.css. -->
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Us | Burger Cat Corner</title>
+  <title>Về chúng tôi | Burger Cat Corner</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>👋 About Us</h1>
-    <p class="tagline">The three people behind Burger Cat Corner</p>
+    <h1>👋 Về chúng tôi</h1>
+    <p class="tagline">Ba người đứng sau Burger Cat Corner</p>
     <nav>
-      <a href="index.html">Home</a>
-      <a href="info.html">Info</a>
-      <a href="archives.html">Archives</a>
-      <a href="game.html">Game</a>
-      <a href="about.html">About Us</a>
+      <a href="index.html">Trang chủ</a>
+      <a href="info.html">Thông tin</a>
+      <a href="archives.html">Kho lưu trữ</a>
+      <a href="game.html">Trò chơi</a>
+      <a href="about.html">Về chúng tôi</a>
     </nav>
   </header>
 
   <main>
     <section>
-      <h2>Who we are</h2>
+      <h2>Chúng tôi là ai</h2>
       <p>
-        We are <b>Burger Cat Corner</b>, a group of three students who really love cats.
-        We made this website to share what we have learned about cats: how they live,
-        how to care for them, and lots of cute pictures.
+        Chúng tôi là <b>Burger Cat Corner</b>, một nhóm ba học sinh rất yêu mèo.
+        Chúng tôi làm trang web này để chia sẻ những gì đã tìm hiểu về mèo: cách chúng sống,
+        cách chăm sóc chúng, và thật nhiều ảnh dễ thương.
       </p>
     </section>
 
     <section>
-      <h2>Our team</h2>
+      <h2>Nhóm của chúng tôi</h2>
       <!-- class="grid team" = a grid with 3 equal columns, one card per person
            (1 column on phones). Each card: a round emoji avatar, a name (<h3>)
            and a role. Edit each card to add your own role or a line about yourself. -->
@@ -41,81 +41,54 @@
         <div class="card member">
           <div class="avatar">🐱</div>
           <h3>Duy Bach</h3>
-          <p class="role">Member</p>
+          <p class="role">Thành viên</p>
         </div>
         <div class="card member">
           <div class="avatar">🎮</div>
           <h3>Son Nam</h3>
-          <p class="role">Member</p>
+          <p class="role">Thành viên</p>
         </div>
         <div class="card member">
           <div class="avatar">🍔</div>
           <h3>Tien Huy</h3>
-          <p class="role">Member</p>
+          <p class="role">Thành viên</p>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>Why cats?</h2>
+      <h2>Tại sao lại là mèo?</h2>
       <p>
-        Cats are funny, mysterious, and everywhere. In Vietnam, the cat even has its own year
-        in the 12-animal zodiac. Many people keep cats but don't understand what their cat is
-        trying to say, so we wanted to make a simple guide that anyone can read.
+        Mèo vừa hài hước, vừa bí ẩn, và ở đâu cũng có. Ở Việt Nam, mèo còn có cả một năm riêng
+        trong 12 con giáp. Nhiều người nuôi mèo nhưng không hiểu mèo đang muốn nói gì, nên chúng
+        tôi muốn làm một cẩm nang đơn giản mà ai cũng đọc được.
       </p>
     </section>
 
     <section>
-      <h2>How we made this website</h2>
+      <h2>Chúng tôi làm trang web này thế nào</h2>
       <ul>
-        <li>HTML for the structure of each page</li>
-        <li>CSS for colours, layout and the infographics</li>
-        <li>JavaScript for the charts, photo gallery, random facts and the game</li>
-        <li>Free photos and videos from Wikimedia Commons (see the credits on the <a href="archives.html">Archives</a> page)</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>📁 Website folder structure</h2>
-      <!-- <pre> keeps the spaces and line breaks exactly as typed, which is
-           perfect for drawing a folder tree. -->
-<pre class="files">website_port/
-├── index.html        Home page
-├── info.html         Info (care guide, charts, quiz)
-├── archives.html     Archives (photos, videos, copyright)
-├── game.html         Burger Cat game + leaderboard
-├── about.html        About Us (this page)
-├── style.css         Shared styling for every page
-├── script.js         Shared JavaScript (menu, tooltips, text size)
-├── images/archive/   9 cat photos
-└── videos/           4 cat videos</pre>
-
-      <h3 style="margin-top: 18px">💡 Computer science ideas used in this website</h3>
-      <ul>
-        <li><b>Bubble sort</b> and <b>linear search</b>: the cat breeds table on the Info page</li>
-        <li><b>Input validation</b> and <b>selection (if/else)</b>: the cat age calculator</li>
-        <li><b>Records and fields</b>, stored with <b>localStorage</b> and <b>JSON</b>: the game leaderboard</li>
-        <li><b>Game loop</b> and <b>collision detection</b>: the Burger Cat game</li>
-        <li><b>Random shuffle (Fisher–Yates)</b>: the random facts on the Home page</li>
-        <li><b>Responsive design</b> and <b>accessibility</b>: the phone layout and the text-size buttons</li>
-        <li><b>Copyright and licences</b>: the Creative Commons photos in the Archives</li>
+        <li>HTML để tạo cấu trúc cho từng trang</li>
+        <li>CSS cho màu sắc, bố cục và các infographic</li>
+        <li>JavaScript cho biểu đồ, thư viện ảnh, sự thật ngẫu nhiên và trò chơi</li>
+        <li>Ảnh và video miễn phí từ Wikimedia Commons (xem phần ghi nguồn ở trang <a href="archives.html">Kho lưu trữ</a>)</li>
       </ul>
     </section>
 
     <!-- "chips" = a row of small rounded labels that wrap onto new lines if needed -->
     <section>
-      <h2>Things we like</h2>
+      <h2>Những thứ chúng tôi thích</h2>
       <div class="chips">
-        <span class="chip">🐱 Cats (a lot)</span>
-        <span class="chip">🍔 Cheeseburgers</span>
-        <span class="chip">🎮 Games</span>
-        <span class="chip">💻 Making websites</span>
+        <span class="chip">🐱 Mèo (rất nhiều)</span>
+        <span class="chip">🍔 Bánh burger phô mai</span>
+        <span class="chip">🎮 Trò chơi</span>
+        <span class="chip">💻 Làm trang web</span>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>Made with 💖 by the Burger Cat Corner team</p>
+    <p>Làm với 💖 bởi nhóm Burger Cat Corner</p>
   </footer>
 
   <script src="script.js"></script>
